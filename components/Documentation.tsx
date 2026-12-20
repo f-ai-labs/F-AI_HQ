@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import ScreenshotFrame from "./ScreenshotFrame";
+import { Terminal } from "../components/ui/terminal";
 import mcpusage from "../src/assets/mcpsection.png";
 import chatPreview from "../src/assets/chat.png";
 import aiSettings from "../src/assets/aisettings.png";
@@ -1898,10 +1899,28 @@ ollama serve`}</CodeBlock>
                 Development requires {devRequirements.join(", ")}. Then clone
                 the official repository and start the development shell.
               </p>
-              <CodeBlock label="Development setup">{`git clone https://github.com/ForgeBuilds/Struct.git
+              {/* <CodeBlock label="Development setup">{`git clone https://github.com/ForgeBuilds/Struct.git
 cd Struct
 npm install
-npm run dev:electron`}</CodeBlock>
+npm run dev:electron`}</CodeBlock> */}
+              <div className="mt-6">
+                <Terminal
+                  username="User"
+                  enableSound={false}
+                  commands={[
+                    "git clone https://github.com/ForgeBuilds/Struct.git",
+                    "cd Neo",
+                    "npm install",
+                    "npm run dev:electron",
+                  ]}
+                  outputs={{
+                    0: ["Cloning into 'Struct'..."],
+                    1: [],
+                    2: ["added 612 packages in 18s"],
+                    3: ["VITE ready on http://localhost:5173", "Electron shell started"],
+                  }}
+                />
+              </div>
               <h3>Useful commands</h3>
               <div className="data-table-wrap">
                 <table className="data-table">

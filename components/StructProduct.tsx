@@ -1,32 +1,33 @@
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoLogoGithub } from "react-icons/io5";
 import chatPreview from "../src/assets/chat.png";
+import { MacbookScroll } from "./ui/macbook-scroll";
 import { MaintenanceBanner } from "./alert";
 
 const STRUCT_URL = "https://github.com/ForgeBuilds/Struct";
 
-const features = [
-  {
-    number: "01",
-    title: "Works in your workspace",
-    body: "Open a project folder and let the agent read, search, and edit files there. You choose which workspace to open.",
-  },
-  {
-    number: "02",
-    title: "Review edits first",
-    body: "Inspect the proposed changes before accepting them. File and directory deletions require confirmation.",
-  },
-  {
-    number: "03",
-    title: "Choose your model",
-    body: "Connect a supported hosted provider or run a local model through Ollama.",
-  },
-  {
-    number: "04",
-    title: "Connect MCP tools",
-    body: "Add compatible MCP servers and review the tools they make available to Struct.",
-  },
-];
+// const features = [
+//   {
+//     number: "01",
+//     title: "Works in your workspace",
+//     body: "Open a project folder and let the agent read, search, and edit files there. You choose which workspace to open.",
+//   },
+//   {
+//     number: "02",
+//     title: "Review edits first",
+//     body: "Inspect the proposed changes before accepting them. File and directory deletions require confirmation.",
+//   },
+//   {
+//     number: "03",
+//     title: "Choose your model",
+//     body: "Connect a supported hosted provider or run a local model through Ollama.",
+//   },
+//   {
+//     number: "04",
+//     title: "Connect MCP tools",
+//     body: "Add compatible MCP servers and review the tools they make available to Struct.",
+//   },
+// ];
 
 const primaryButton =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
@@ -34,8 +35,6 @@ const quietButton =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/10";
 // const eyebrow =
   // "inline-flex items-center gap-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.16em] text-faint before:h-px before:w-6 before:bg-current before:opacity-55 before:content-['']";
-const monoLabel =
-  "font-mono text-[0.64rem] uppercase tracking-[0.15em] text-faint";
 
 export default function StructProduct() {
   return (
@@ -44,10 +43,10 @@ export default function StructProduct() {
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-0 pt-16 sm:px-6 sm:pt-20 lg:pt-28">
         <div className="rise max-w-4xl">
-          <p>Forge / Product</p>
+          {/* <p>Forge / Product</p> */}
 
           <h1 className="mt-5 text-[clamp(4rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.065em] text-ink">
-            Struct<span className="text-accent">.</span>
+           <span> Struct</span>
           </h1>
 
           <p className="mt-6 max-w-[40rem] text-[clamp(1.05rem,1.8vw,1.22rem)] leading-[1.7] text-muted">
@@ -74,32 +73,34 @@ export default function StructProduct() {
             </a>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-y-1 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint [&>span+span]:before:content-['·']">
-            <span>Free to use</span>
-            <span>Local-first</span>
-            <span>Windows · macOS · Linux</span>
+          <div className="mt-6 flex flex-wrap gap-y-1 font-calibri text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint [&>span+span]:before:content-['·']">
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-16 pt-12 sm:px-6 sm:pb-20 lg:pb-24">
-        <div className="mb-3 flex items-center justify-between gap-4">
-          <p className={monoLabel}>Workspace preview</p>
-          <span className={monoLabel}>Struct / 01</span>
+      <section className="relative">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+          {/* <span className={monoLabel}>Struct / 01</span> */}
         </div>
-        <figure>
-          <img
-            src={chatPreview}
-            alt="Struct chat and project workspace interface"
-            className="block w-full rounded-2xl shadow-deep"
-          />
-          <figcaption className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-faint">
-            Agent conversation — edits stay reviewable
-          </figcaption>
-        </figure>
+        <MacbookScroll
+          src={chatPreview}
+          showGradient={false}
+          badge={
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-faint">
+              Struct
+            </span>
+          }
+          title={
+            <span className="text-ink">
+              Your workspace, in focus.
+              <br />
+              <span className="text-muted">Every edit stays reviewable</span>
+            </span>
+          }
+        />
       </section>
 
-      <section className=" py-16 sm:py-20 lg:py-28">
+      <section className=" py-11 sm:py-10 lg:py-18">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-5 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div className="lg:sticky lg:top-24">
             <p>How it works</p>
@@ -114,7 +115,7 @@ export default function StructProduct() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
+          {/* <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
             {features.map((feature) => (
               <article
                 className="border-line py-6 lg:[&:nth-last-child(-n+2)]:border-b"
@@ -131,8 +132,8 @@ export default function StructProduct() {
                 </p>
               </article>
             ))}
-          </div>
-        </div>
+          </div> */}
+        {/* </div>
       </section>
 
       <section className="bg-night text-cream">
@@ -148,7 +149,7 @@ export default function StructProduct() {
               A Struct account is optional for local features. Account features
               include cloud sync and encrypted provider-key storage.
             </p>
-          </div>
+          </div> */}
 
           <div className="flex flex-wrap gap-2.5 pb-1">
             <Link

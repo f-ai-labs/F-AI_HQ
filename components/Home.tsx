@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoLogoGithub } from "react-icons/io5";
 import { MaintenanceBanner } from "./alert";
+import { Terminal } from "../components/ui/terminal";
 import { Globe } from "../src/component/Globe";
 import structDemo from "../src/assets/Recording_11_17_2026_4_44_06_PM (2).mp4";
 
@@ -22,23 +23,6 @@ const innerProviders = [
   { name: "Ollama", icon: "https://cdn.simpleicons.org/ollama" },
 ];
 
-const steps = [
-  {
-    number: "Workspace",
-    title: "Open a folder",
-    body: "Choose the project you want Struct to work in. The agent stays focused on the files that matter.",
-  },
-  {
-    number: "Model",
-    title: "Bring your own",
-    body: "Connect a hosted provider or run a local model through Ollama. You stay in control of cost and privacy.",
-  },
-  {
-    number: "Review",
-    title: "See every change",
-    body: "Inspect proposed edits before accepting them. File deletions always require confirmation.",
-  },
-];
 
 const primaryButton =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
@@ -63,13 +47,13 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:pt-28">
         <div className="rise max-w-4xl">
           <h1 className="max-w-4xl text-balance text-[clamp(3.2rem,7.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.038em] text-ink">
-            Software For all
+            Sky's the limit
           </h1>
 
           <div className="mt-8 grid max-w-4xl grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
             <p className="max-w-[38rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
               Forge is a small github organization (Not a legal entity) that builds software projects. Struct is our
-              current project: a desktop workspace for working with an AI coding
+              current project: a desktop workspace ( working on a version for phones too) for working with an AI coding
               agent.
             </p>
 
@@ -92,7 +76,7 @@ export default function Home() {
 
           <div className="mt-7 flex flex-wrap items-center gap-y-1 font-calibri text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint">
             
-            <span>Free to use</span>
+            {/* <span>Free to use</span> */}
           </div>
         </div>
 
@@ -110,13 +94,47 @@ export default function Home() {
           >
             <source src={structDemo} type="video/mp4" />
           </video>
-          <figcaption className="mt-3 font-calibri text-[0.64rem] uppercase tracking-[0.12em] text-faint">
+          {/* <figcaption className="mt-3 font-calibri text-[0.64rem] uppercase tracking-[0.12em] text-faint">
             Struct
-          </figcaption>
+          </figcaption> */}
         </figure>
       </section>
 
-      <section className=" block py-16 sm:py-20 lg:py-28">
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-faint">
+              Quick start
+            </p>
+            <h2 className="mt-4 text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.038em] text-ink">
+              How to run it
+            </h2>
+            <p className="mt-4 max-w-md text-[0.95rem] leading-[1.72] text-muted">
+              Clone the desktop repository, install its dependencies and start the
+              Electron development shell.
+            </p>
+          </div>
+          <Terminal
+            className="w-full"
+            username="developer"
+            enableSound={false}
+            commands={[
+              "git clone https://github.com/ForgeBuilds/Struct.git",
+              "cd Struct",
+              "npm install",
+              "npm run dev:electron",
+            ]}
+            outputs={{
+              0: ["Cloning into 'Struct'..."],
+              1: [],
+              2: ["added 612 packages in 18s"],
+              3: ["VITE ready on http://localhost:5173", "Electron shell started"],
+            }}
+          />
+        </div>
+      </section>
+
+      {/* <section className=" block py-16 sm:py-20 lg:py-28">
         <div className=" block mx-auto w-full max-w-6xl px-5 sm:px-6">
           <div className="inline-block items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
@@ -155,7 +173,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="py-26 sm:py-30 lg:py-34">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-2 lg:gap-10">

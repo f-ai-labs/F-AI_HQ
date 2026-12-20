@@ -47,6 +47,40 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Expose the design tokens to Tailwind v4 so text-ink, bg-ink, border-line,
+   shadow-deep, font-mono … actually generate utilities. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--cream);
+  --color-paper: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-wash: var(--accent-wash);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-dark: var(--dark);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-calibri: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-deep: var(--shadow-deep);
+}
+
 html {
   background: var(--bg);
   scroll-behavior: smooth;
@@ -82,16 +116,20 @@ body::after {
   color: var(--cream);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* Base element styles go in a layer so Tailwind utilities (text-cream,
+   font-mono, …) can still override them. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
 img {
@@ -1298,7 +1336,13 @@ img {
 /* ── Documentation ────────────────────────────────────────── */
 
 .docs-page {
+  font-family: Calibri, 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
   padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 9vw, 8rem);
+}
+
+/* One typeface across the docs UI; code blocks keep their monospace. */
+.docs-page :where(h1, h2, h3, h4, h5, p, span, li, a, button, label, input, select, textarea, th, td, figcaption, blockquote, strong, em) {
+  font-family: Calibri, 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
 }
 
 .docs-layout {
@@ -1344,7 +1388,7 @@ img {
 .docs-nav-group p {
   margin: 0 0 0.5rem;
   color: var(--faint);
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: inherit;
   font-size: 0.58rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1365,7 +1409,7 @@ img {
 }
 
 .docs-nav-link.is-active {
-  border-left-color: var(--accent);
+  border-left-color: var(--ink);
   color: var(--ink);
 }
 
@@ -1376,7 +1420,6 @@ img {
 
 .docs-content {
   min-width: 0;
-  max-width: 46rem;
 }
 
 .docs-header {
@@ -1387,7 +1430,7 @@ img {
 .docs-header h1 {
   margin: 0.9rem 0 0;
   color: var(--ink);
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: inherit;
   font-size: clamp(2.8rem, 5.5vw, 4.4rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -1408,7 +1451,7 @@ img {
   gap: 0.35rem 0;
   margin-top: 1.3rem;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1418,7 +1461,7 @@ img {
   display: inline-flex;
   align-items: center;
   color: var(--faint);
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1432,23 +1475,22 @@ img {
 .docs-quick {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.85rem;
   margin-top: 1.75rem;
 }
 
 .docs-quick-card {
   display: block;
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
-  background: rgba(26, 21, 32, 0.72);
-  box-shadow: 0 1px 0 rgba(58, 43, 27, 0.05), var(--shadow-soft);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.2rem;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .docs-quick-card:hover {
-  background: var(--surface-3);
-  box-shadow: var(--shadow-deep);
-  transform: translateY(-2px);
+  background: rgba(247, 243, 234, 0.04);
+  border-color: var(--line-strong);
 }
 
 .docs-quick-card strong {
@@ -1569,7 +1611,7 @@ img {
   border-bottom: 1px solid rgba(247, 243, 234, 0.12);
   padding: 0.55rem 0.9rem;
   color: rgba(247, 243, 234, 0.45);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1577,7 +1619,7 @@ img {
 
 .code-block-head button {
   color: rgba(247, 243, 234, 0.45);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1780,7 +1822,7 @@ img {
   border-top: 1px solid var(--line);
   padding: 0.6rem 0.85rem;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1797,9 +1839,8 @@ img {
   margin-inline: auto;
   /* Solid panel so page text never sits directly on the bright end of
      the animated background (light text washes out on bright patches). */
-  border: 1px solid rgba(247, 243, 234, 0.18);
   border-radius: var(--radius-lg);
-  background: rgba(16, 12, 20, 0.92);
+  background: rgba(243, 240, 240, 0);
   box-shadow: var(--shadow-deep);
   padding: clamp(1.25rem, 4vw, 2.5rem);
   backdrop-filter: blur(14px);
@@ -1826,7 +1867,7 @@ img {
 }
 
 .account-page .field {
-  background: rgba(247, 243, 234, 0.09);
+  background: rgba(67, 66, 65, 0.185);
   border-color: rgba(247, 243, 234, 0.28);
 }
 
@@ -1835,7 +1876,7 @@ img {
 }
 
 .account-page .account-dismiss {
-  background: rgba(247, 243, 234, 0.07);
+  background: rgba(21, 21, 21, 0.07);
   color: #d8cbb8;
 }
 
@@ -1863,7 +1904,7 @@ img {
 }
 
 .account-identity {
-  display: block;
+  display: flex;
   align-items: center;
   gap: 0.9rem;
   margin-top: 2rem;
@@ -1940,7 +1981,7 @@ img {
 }
 
 .field {
-  width: 50%;
+  width: 100%;
   border-radius: 0.55rem;
   padding: 0.65rem 0.8rem;
   background: rgba(255, 255, 255, 0.075);

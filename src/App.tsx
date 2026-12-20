@@ -6,7 +6,8 @@ import {
   useLocation,
 } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-import SideRays from './component/SideRays';
+import { ShootingStars } from "../components/ui/shooting-stars";
+import { StarsBackground } from "../components/ui/stars-background";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import AuthModal from "../components/AuthModal";
@@ -34,37 +35,17 @@ function PageContent() {
   return (
     
     <div className="relative min-h-screen overflow-clip">
-      {/* Credits to reactbits.dev — SideRays: warm shafts of light fanning
-          in from the top-right, leaning toward the cursor. The component
-          fills its parent at 100% height, so a fixed full-viewport,
-          click-transparent wrapper sizes it; wrapper bg is the dark base
-          the (transparent) canvas composites over, so nothing flashes
-          before the first frame. */}
+      {/* Aceternity UI star field on a true-black base, click-transparent so
+          it never affects layout or interaction. */}
       <div
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        style={{ backgroundColor: "#120f17" }}
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black"
         aria-hidden="true"
       >
-        <SideRays
-          rayColor1="#FFC46B"
-          rayColor2="#96c8ff"
-          origin="top-right"
-          speed={2.5}
-          intensity={2}
-          spread={2}
-          density={5}
-          followMouse
-          blend={0.6}
-          sharpness={0.5}
-          tilt={0}
-          falloff={1.6}
-          glow={1}
-          saturation={1}
-          dust={0}
-          mouseInfluence={0.5}
-          intro
-          lightMode={false}
-          opacity={1}
+        <StarsBackground className="absolute inset-0 h-full w-full" starDensity={0.0048} />
+        <ShootingStars
+          className="absolute inset-0 h-full w-full"
+          starColor="#ffffff"
+          trailColor="#f91616"
         />
       </div>
 

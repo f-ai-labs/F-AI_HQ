@@ -38,6 +38,7 @@ const docGroups = [
     items: [
       { id: "providers", label: "Model providers" },
       { id: "local-models", label: "Local models with Ollama" },
+      { id: "media", label: "Media editor & generation" },
       { id: "cost-context", label: "Cost & context windows" },
       { id: "mcp", label: "MCP connections" },
       { id: "web-search", label: "Web search" },
@@ -115,7 +116,14 @@ const agentTools = [
     "Play, search, and edit playlists through a connected account.",
   ],
   ["mcp_server", "Access tools exposed by a configured MCP server."],
-  ["ask_user", "Asks users questions by presenting a modal when it needs more clarity."]
+  ["ask_user", "Asks users questions by presenting a modal when it needs more clarity."],
+  ["computer_info / computer_*", "Desktop control: screenshots with a real-coordinate grid, pointer moves, clicks, typing and shortcut keys, and launching apps."],
+  ["spawn_agents", "Runs independent sub-agents in parallel; each can get its own isolated virtual desktop (Linux) so their mouse actions never collide."],
+  ["desktop_show_viewer", "Opens the live virtual-desktop viewer window so you can watch the agents work (never opens by itself)."],
+  ["media_editor_open / _snapshot / _apply", "Opens, inspects and edits images or videos in the Media editor — the same canvas you edit by hand, so agent and user edits are one shared state."],
+  ["media_generate", "Generates images or videos from a prompt with whichever backend is connected, then opens the result in the editor."],
+  ["higgsfield_generate_image / _video", "Generates media specifically through Higgsfield when that plugin is connected (async jobs with status polling)."],
+  ["media_probe / _frame / _trim / _convert", "Local ffmpeg tools: inspect a media file, extract a frame, cut a clip, or convert to GIF/WebM/MP4/MP3."],
 ] as const;
 
 const devRequirements = ["Node.js and npm", "Git", "Electron", "A GitHub account"];
@@ -1243,6 +1251,16 @@ ollama serve`}</CodeBlock>
                 so check the Ollama documentation and Struct&apos;s provider
                 settings if the names do not match.
               </p>
+              <p>
+                The Local Models panel also scans your system for models you
+                already have: Struct&apos;s own downloads, the Ollama store
+                (including a system-wide Ollama service), LM Studio, the Hugging
+                Face cache, and common folders like Downloads or Models. Split
+                GGUF files (…-00001-of-00004.gguf) are grouped as one model, and
+                found files are loaded in place — nothing is copied.
+                Repositories on Hugging Face that are gated need your{" "}
+                <code>HF_TOKEN</code> environment variable to be set.
+              </p>
               <h3>What local models are good at</h3>
               <ul>
                 <li>Offline drafts, explanations, and small edits.</li>
@@ -1269,6 +1287,87 @@ ollama serve`}</CodeBlock>
                   Check what the model, OS, and any extensions can access. Avoid
                   sending secrets or sensitive files to a model simply because
                   the interface is running locally.
+                </p>
+              </Callout>
+            </DocSection>
+
+            <DocSection id="media" title="Media editor & generation">
+              <p>
+                The Media view is a built-in editor for images and videos. Open
+                it with the Media button in the header, or ask the agent to open
+                a file there. You edit by hand; the agent edits the same canvas
+                through <code>media_editor_open</code>,{" "}
+                <code>media_editor_snapshot</code> and{" "}
+                <code>media_editor_apply</code>. Snapshots come back as
+                rendered images, so a vision-capable model sees exactly what you
+                see after every change.
+              </p>
+              <h3>Images</h3>
+              <p>
+                Adjustments (brightness, contrast, saturation, hue, sepia,
+                invert, grayscale, blur, vignette, exposure, temperature, tint),
+                sharpening, rotate/flip, drag-crop with aspect presets, resize,
+                brush with opacity and eraser, draggable text layers, shapes
+                (rectangle, ellipse, line, arrow), mosaic redaction, borders and
+                rounded corners, filter presets, eyedropper, zoom/pan and a
+                before/after compare. Files are read and written through the
+                native bridge on your machine.
+              </p>
+              <h3>Videos</h3>
+              <p>
+                Playback with transport controls, a single-row filmstrip, trim
+                in/out (sliders, numeric fields, or set at the playhead), crop
+                and social aspect presets, denoise, deinterlace, stabilization,
+                color adjustments, rotation/flip, caption burn-in, audio
+                normalize/gain, loop, boomerang, playback speed, fades,
+                resolution and quality controls, and exports to MP4, GIF, MP3
+                or WAV through ffmpeg.
+              </p>
+              <h3>Generating images and videos</h3>
+              <p>
+                With a generation backend connected, the agent can create new
+                media from a prompt and then keep editing the result in the
+                editor. The backend is chosen from what you have available:
+              </p>
+              <div className="data-table-wrap">
+                <table className="data-table">
+                  <tbody>
+                    <tr>
+                      <td className="whitespace-nowrap"><strong>Higgsfield</strong></td>
+                      <td>Images (Soul) and videos (Kling) through the Higgsfield plugin — connect an API key from open.higgsfield.ai in Settings → PlugIns. Video works here; billed from your Higgsfield USD balance.</td>
+                    </tr>
+                    <tr>
+                      <td className="whitespace-nowrap"><strong>OpenAI</strong></td>
+                      <td>Images (gpt-image-1) and videos (Sora) with your OpenAI key and access to those models.</td>
+                    </tr>
+                    <tr>
+                      <td className="whitespace-nowrap"><strong>Google Gemini</strong></td>
+                      <td>Image generation and AI edits with Gemini image models (e.g. gemini-2.5-flash-image).</td>
+                    </tr>
+                    <tr>
+                      <td className="whitespace-nowrap"><strong>OpenRouter</strong></td>
+                      <td>Any image-output model on OpenRouter (e.g. google/gemini-2.5-flash-image).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <Callout title="Generation costs real money" warning>
+                <p>
+                  Image and video generation is billed by the provider (per
+                  image, per second of video, or per call). Struct never
+                  generates media unless you ask for it, and the agent's
+                  generation calls require approval like other destructive
+                  actions.
+                </p>
+              </Callout>
+              <Callout title="AI edits vs local edits">
+                <p>
+                  Local edits (crop, color, trim, convert…) are free and run on
+                  your machine. Generative edits such as background removal,
+                  object erase or upscale ("AI edit" in the editor) call your
+                  selected provider's image model instead, because they need
+                  model inference. Results are saved as new files; originals
+                  are never overwritten.
                 </p>
               </Callout>
             </DocSection>

@@ -117,12 +117,6 @@ function PageContent() {
               element={<AccountPage />}
             />
 
-            {/* Legacy account route */}
-            <Route
-              path="/Account"
-              element={<AccountPage />}
-            />
-
             {/* 404 */}
             <Route
               path="*"

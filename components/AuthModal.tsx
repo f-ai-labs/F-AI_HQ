@@ -184,7 +184,7 @@ export default function AuthModal() {
             ? "Set a new password"
             : isSignUp
               ? "Create your account"
-              : "Sign in to Forge"}
+              : "Sign in to F-AI"}
         </h2>
         <p>
           {isSetPassword
@@ -289,7 +289,7 @@ export default function AuthModal() {
             )}
 
             <p className="auth-switch">
-              {isSignUp ? "Already have an account?" : "New to Forge?"}{" "}
+              {isSignUp ? "Already have an account?" : "New to F-AI?"}{" "}
               <button
                 type="button"
                 onClick={() => switchMode(isSignUp ? "sign-in" : "sign-up")}

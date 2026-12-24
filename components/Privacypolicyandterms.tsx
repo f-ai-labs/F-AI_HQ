@@ -4,8 +4,13 @@ export default function Legal() {
       <div className="legal-shell">
         <article>
           <header>
-            <p>Forge · Struct</p>
+            <p>F-AI · Struct</p>
             <h1>End User License Agreement, Privacy Policy &amp; Terms of Service</h1>
+            <p>
+              F-AI was previously known as Forge. This rename does not change the
+              organization, services, or agreements described below; references to
+              Forge in earlier documents or materials refer to F-AI.
+            </p>
             <p>
               Effective date: September 19, 2026
               <br />
@@ -22,7 +27,7 @@ export default function Legal() {
               intended to remain on your device when you use purely local features.
             </p>
             <p>
-              Struct connects to a Forge-operated backend for optional account
+              Struct connects to a F-AI-operated backend for optional account
               management, cloud synchronization, encrypted storage of your own
               provider API keys, and certain AI-provider requests. Account and service
               information is processed by the backend so those features can function.
@@ -31,7 +36,7 @@ export default function Legal() {
             </p>
             <p>
               If you use a cloud AI provider through Struct (including via OpenRouter
-              or other supported providers), the request may pass through Forge
+              or other supported providers), the request may pass through F-AI
               infrastructure before being sent to the provider. Depending on the
               feature and configuration, this can include prompts, code context, tool
               results, model settings, request metadata, and an API key or provider
@@ -60,7 +65,7 @@ export default function Legal() {
               The Struct client application and its source code are licensed under the
               MIT License. The full text of the license is available in the{" "}
               <code>LICENSE</code> file in the Struct GitHub repository
-              (ForgeBuilds/Struct).
+              (f-ai-labs/Struct).
             </p>
 
             <p>
@@ -76,7 +81,7 @@ export default function Legal() {
               components) govern your rights in the software itself. The Terms of
               Service and Privacy Policy below apply primarily to your use of the
               hosted backend, accounts, cloud synchronization, and provider-routing
-              features operated by Forge.
+              features operated by F-AI.
             </p>
           </section>
 
@@ -85,13 +90,13 @@ export default function Legal() {
             <h2>2. Privacy Policy</h2>
 
             <p>
-              This Privacy Policy describes how Forge (&quot;Forge,&quot;
+              This Privacy Policy describes how F-AI (&quot;F-AI,&quot;
               &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses,
               discloses, and protects information in connection with Struct
               (&quot;Struct&quot; or the &quot;Application&quot;) and related backend
-              services. Forge is the GitHub organization name used to host and
+              services. F-AI is the GitHub organization name used to host and
               organize Struct and related repositories; it is not, by this statement
-              alone, a representation that Forge is a separate incorporated legal
+              alone, a representation that F-AI is a separate incorporated legal
               entity. The person or organization legally operating the service should
               be identified in the applicable account, commercial, or legal
               documentation.
@@ -121,14 +126,14 @@ export default function Legal() {
                   <strong>Online processing</strong> occurs when you use account
                   management, cloud synchronization, stored provider keys,
                   backend-routed provider calls, or any other feature that requires
-                  network communication with Forge systems or third parties.
+                  network communication with F-AI systems or third parties.
                 </li>
               </ul>
               <p>
                 Local-first does not mean that every feature is offline. A local model
                 can run without sending its prompt or workspace to a remote model
                 provider, but account, cloud sync, and backend-routed AI features
-                necessarily involve Forge systems and, where applicable, third-party
+                necessarily involve F-AI systems and, where applicable, third-party
                 systems. Review the feature description and network destination before
                 using a feature with confidential content.
               </p>
@@ -175,7 +180,7 @@ export default function Legal() {
                 backend feature, the model computation is intended to occur on your
                 device. Local data can still be exposed by your operating system,
                 backups, extensions, malware, device access, or other software
-                installed on your device. Forge does not control the security of your
+                installed on your device. F-AI does not control the security of your
                 local environment.
               </p>
             </div>
@@ -183,7 +188,7 @@ export default function Legal() {
             <div>
               <h3>2.4 Backend-routed AI requests</h3>
               <p>
-                Struct may use the Forge backend to call AI providers on your behalf
+                Struct may use the F-AI backend to call AI providers on your behalf
                 or to manage the credentials required for those calls. Providers may
                 include OpenRouter and other providers made available through Struct.
                 When you invoke a backend-routed AI feature, the backend may receive
@@ -201,7 +206,7 @@ export default function Legal() {
                 configuration, and action you choose. A backend-routed request can
                 leave your device even when your project itself is stored locally. Do
                 not assume that selecting a provider in Struct makes the request local
-                or private from that provider or from Forge.
+                or private from that provider or from F-AI.
               </p>
               <p>
                 Third-party providers independently determine how they retain, review,
@@ -219,12 +224,12 @@ export default function Legal() {
                 API keys, access tokens, OAuth tokens, SSH keys, environment
                 variables, and similar credentials are sensitive information.
                 Depending on the integration, a credential may be stored locally,
-                transmitted to the Forge backend for protected provider calling, or
+                transmitted to the F-AI backend for protected provider calling, or
                 passed to a provider. The relevant storage and transmission behavior
                 should be disclosed in the integration interface.
               </p>
               <p>
-                Forge uses reasonable safeguards intended to restrict unauthorized
+                F-AI uses reasonable safeguards intended to restrict unauthorized
                 access to credentials and backend data. No storage or transmission
                 method is guaranteed to be completely secure. You are solely
                 responsible for using least-privilege keys, provider spending limits,
@@ -280,7 +285,7 @@ export default function Legal() {
               <p>
                 Struct may also include a local crash handler that records crash
                 information on your device. The crash handler does not automatically
-                make a local crash report available to Forge unless the product
+                make a local crash report available to F-AI unless the product
                 implementation expressly sends it. If you export or submit a crash
                 report, log, screenshot, or diagnostic file, review and redact it
                 first because it may contain file paths, prompts, code fragments,
@@ -291,7 +296,7 @@ export default function Legal() {
             <div>
               <h3>2.8 Network requests and third-party services</h3>
               <p>
-                In addition to Forge systems, Struct may interact with services that
+                In addition to F-AI systems, Struct may interact with services that
                 you choose or that are required by a connected feature, including:
               </p>
               <ul>
@@ -304,7 +309,7 @@ export default function Legal() {
               <p>
                 These services are independent third parties. Their collection, use,
                 retention, international transfer, and security practices are governed
-                by their own notices and terms. Forge does not control a third
+                by their own notices and terms. F-AI does not control a third
                 party&apos;s processing after a request is delivered to that third
                 party and is not responsible for their practices.
               </p>
@@ -331,7 +336,7 @@ export default function Legal() {
               </p>
               <p>
                 Data sent to an external AI provider is also governed by that
-                provider&apos;s retention and deletion controls. Forge may not be able
+                provider&apos;s retention and deletion controls. F-AI may not be able
                 to retrieve or delete information held by a provider that received a
                 request.
               </p>
@@ -374,7 +379,7 @@ export default function Legal() {
                 information, payment-card data, government-classified information,
                 export-controlled information, or other regulated data unless you have
                 confirmed the required authorization, contracts, safeguards, provider
-                configuration, and legal basis. Forge does not represent Struct as
+                configuration, and legal basis. F-AI does not represent Struct as
                 compliant with any particular regulatory framework (including HIPAA,
                 PCI-DSS, FedRAMP, or similar) merely because safeguards are provided.
               </p>
@@ -420,7 +425,7 @@ export default function Legal() {
             <p>
               These Terms of Service (&quot;Terms&quot;) govern your use of the hosted
               backend, accounts, cloud synchronization, provider-routing features, and
-              related services operated by Forge in connection with Struct. By creating
+              related services operated by F-AI in connection with Struct. By creating
               an account or using any backend feature, you agree to these Terms. If you
               do not agree, do not use the hosted services.
             </p>
@@ -452,7 +457,7 @@ export default function Legal() {
               <p>
                 Struct is provided <strong>free of charge</strong>. There is no
                 subscription, no paid plan, no paywall, and no in-app purchase or
-                checkout. Forge does not process, collect, or store payment or card
+                checkout. F-AI does not process, collect, or store payment or card
                 information.
               </p>
               <p>
@@ -479,11 +484,11 @@ export default function Legal() {
                 complying with its terms, and paying any provider charges associated
                 with your account or credentials. A provider may change its models,
                 pricing, limits, availability, routing, retention, or acceptable-use
-                rules without control by Forge.
+                rules without control by F-AI.
               </p>
               <p>
                 Review every destination, model, prompt, selected file, requested tool
-                action, and expected cost before approving an operation. Forge is not
+                action, and expected cost before approving an operation. F-AI is not
                 responsible for provider charges, inaccurate output, provider downtime,
                 provider retention, or actions taken by a provider under its own
                 terms.
@@ -521,12 +526,12 @@ export default function Legal() {
                 select.
               </p>
               <p>
-                By submitting content to a backend feature, you grant Forge a
+                By submitting content to a backend feature, you grant F-AI a
                 non-exclusive, worldwide, royalty-free license to host, store,
                 transmit, process, secure, display, analyze, evaluate, and otherwise
                 use Your Content solely as necessary to provide, maintain, secure, and
                 improve the service as described in the Privacy Policy. This does not
-                transfer ownership of Your Content to Forge. Third-party providers may
+                transfer ownership of Your Content to F-AI. Third-party providers may
                 receive content under their own terms when you use a provider
                 integration.
               </p>
@@ -546,7 +551,7 @@ export default function Legal() {
                 You must independently review all output for correctness, security,
                 privacy, licensing, originality, compatibility, performance, and
                 fitness for purpose before relying on it, shipping it, or using it in
-                production or a safety-critical environment. Forge does not guarantee
+                production or a safety-critical environment. F-AI does not guarantee
                 that output is original, non-infringing, secure, or suitable for any
                 particular use, and disclaims all liability arising from your use of
                 AI-generated output.
@@ -560,11 +565,11 @@ export default function Legal() {
                 extensions, runtimes, package managers, model providers, OpenRouter,
                 and other third-party technology. Those components may be subject to
                 separate licenses, notices, acceptable-use rules, pricing, service
-                limits, and changes outside Forge&apos;s control. You must comply with
+                limits, and changes outside F-AI&apos;s control. You must comply with
                 all applicable terms and preserve required notices.
               </p>
               <p>
-                Forge does not endorse, guarantee, or assume responsibility for any
+                F-AI does not endorse, guarantee, or assume responsibility for any
                 third-party service, model, package, repository, tool, recommendation,
                 routing decision, or result accessed through Struct.
               </p>
@@ -586,10 +591,10 @@ export default function Legal() {
                 <li>Use automated calls to create unreasonable cost, load, or security risk</li>
                 <li>Generate or deploy content that violates applicable law or a connected service&apos;s terms</li>
                 <li>Misrepresent AI-generated work as reviewed, tested, or human-authored when it was not</li>
-                <li>Engage in any activity that is illegal, fraudulent, or harmful to Forge, other users, or third parties</li>
+                <li>Engage in any activity that is illegal, fraudulent, or harmful to F-AI, other users, or third parties</li>
               </ul>
               <p>
-                This list is illustrative, not exhaustive. Forge may suspend access to
+                This list is illustrative, not exhaustive. F-AI may suspend access to
                 backend features or take other appropriate action where necessary to
                 address legal, security, abuse, or operational risk, with or without
                 prior notice.
@@ -600,13 +605,13 @@ export default function Legal() {
               <h3>3.9 Availability, updates, and changes</h3>
               <p>
                 The backend services may change, be discontinued, experience outages,
-                or contain defects. Forge does not promise uninterrupted availability,
+                or contain defects. F-AI does not promise uninterrupted availability,
                 continued support for a provider or operating system, or preservation
                 of hosted account data beyond applicable retention requirements.
               </p>
               <p>
                 Updates to the open-source client are governed by the MIT License and
-                the project’s normal release process. Forge has no obligation to
+                the project’s normal release process. F-AI has no obligation to
                 provide updates, support, or maintenance for either the client or the
                 backend.
               </p>
@@ -618,7 +623,7 @@ export default function Legal() {
                 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE STRUCT CLIENT,
                 THE BACKEND, PROVIDER ROUTING, AND ALL RELATED MATERIALS ARE PROVIDED
                 &quot;AS IS&quot; AND &quot;AS AVAILABLE,&quot; WITHOUT WARRANTIES OF
-                ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. FORGE AND
+                ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. F-AI AND
                 ITS CONTRIBUTORS, MAINTAINERS, LICENSORS, AND SERVICE PROVIDERS
                 EXPRESSLY DISCLAIM ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO
                 WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
@@ -626,7 +631,7 @@ export default function Legal() {
                 ENJOYMENT.
               </p>
               <p>
-                FORGE DOES NOT WARRANT THAT STRUCT, THE BACKEND, AN AGENT, GENERATED
+                F-AI DOES NOT WARRANT THAT STRUCT, THE BACKEND, AN AGENT, GENERATED
                 OUTPUT, A PROVIDER, A LOCAL MODEL, OR A CONNECTED SERVICE WILL BE
                 ERROR-FREE, SECURE, PRIVATE, UNINTERRUPTED, COMPATIBLE, OR FREE FROM
                 MALWARE OR OTHER HARMFUL COMPONENTS. NO REPRESENTATION THAT DATA IS
@@ -643,7 +648,7 @@ export default function Legal() {
               <h3>3.11 Limitation of liability</h3>
               <p>
                 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL
-                FORGE OR ITS CONTRIBUTORS, MAINTAINERS, LICENSORS, SERVICE PROVIDERS,
+                F-AI OR ITS CONTRIBUTORS, MAINTAINERS, LICENSORS, SERVICE PROVIDERS,
                 OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
                 CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
                 DATA, CODE, PROFITS, REVENUE, BUSINESS, GOODWILL, SECURITY, PROVIDER
@@ -656,9 +661,9 @@ export default function Legal() {
               </p>
               <p>
                 TO THE EXTENT LIABILITY CANNOT BE EXCLUDED, THE TOTAL AGGREGATE
-                LIABILITY OF FORGE AND THE FOREGOING PARTIES ARISING OUT OF OR RELATED
+                LIABILITY OF F-AI AND THE FOREGOING PARTIES ARISING OUT OF OR RELATED
                 TO THESE TERMS OR THE HOSTED SERVICES WILL NOT EXCEED THE GREATER OF
-                (A) THE AMOUNT YOU PAID (IF ANY) FOR THE RELEVANT FORGE SERVICE IN THE
+                (A) THE AMOUNT YOU PAID (IF ANY) FOR THE RELEVANT F-AI SERVICE IN THE
                 TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR
                 (B) ONE HUNDRED U.S. DOLLARS (US $100), OR THE MINIMUM AMOUNT
                 PERMITTED BY APPLICABLE LAW. SOME JURISDICTIONS DO NOT ALLOW CERTAIN
@@ -674,7 +679,7 @@ export default function Legal() {
               <h3>3.12 Indemnification</h3>
               <p>
                 To the maximum extent permitted by law, you agree to defend, indemnify,
-                and hold harmless Forge and its contributors, maintainers, licensors,
+                and hold harmless F-AI and its contributors, maintainers, licensors,
                 service providers, and affiliates from and against any and all claims,
                 liabilities, damages, losses, costs, and expenses (including reasonable
                 attorneys&apos; fees) arising out of or related to: (a) your use of the
@@ -690,7 +695,7 @@ export default function Legal() {
             <div>
               <h3>3.13 Suspension and termination</h3>
               <p>
-                You may stop using the backend services at any time. Forge may suspend
+                You may stop using the backend services at any time. F-AI may suspend
                 or terminate your account or backend access at any time, with or
                 without notice, for any reason, including but not limited to abuse,
                 security risk, legal requirements, violation of these Terms, or
@@ -725,7 +730,7 @@ export default function Legal() {
                 protect its intellectual property or confidential information.
               </p>
               <p>
-                TO THE MAXIMUM EXTENT PERMITTED BY LAW, YOU AND FORGE AGREE THAT EACH
+                TO THE MAXIMUM EXTENT PERMITTED BY LAW, YOU AND F-AI AGREE THAT EACH
                 MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY AND
                 NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE,
                 OR REPRESENTATIVE PROCEEDING.
@@ -760,13 +765,13 @@ export default function Legal() {
               <h3>3.17 Miscellaneous</h3>
               <p>
                 These Terms, together with the Privacy Policy and the MIT License (as
-                applicable), constitute the entire agreement between you and Forge
+                applicable), constitute the entire agreement between you and F-AI
                 regarding the hosted services and supersede all prior or
                 contemporaneous agreements on that subject. If any provision is found
                 unenforceable, the remaining provisions will remain in full force and
-                effect. Forge’s failure to enforce any right or provision will not
-                constitute a waiver. You may not assign these Terms without Forge’s
-                prior written consent; Forge may assign them freely. Headings are for
+                effect. F-AI’s failure to enforce any right or provision will not
+                constitute a waiver. You may not assign these Terms without F-AI’s
+                prior written consent; F-AI may assign them freely. Headings are for
                 convenience only.
               </p>
             </div>
@@ -789,9 +794,9 @@ export default function Legal() {
             <p>
               Struct
               <br />
-              Forge
+              F-AI
               <br />
-              GitHub: ForgeBuilds/Struct
+              GitHub: f-ai-labs/Struct
             </p>
           </section>
         </article>

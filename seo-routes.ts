@@ -9,7 +9,7 @@ export type SeoRoute = {
   schema: Record<string, unknown>;
 };
 
-export const SITE_URL = "https://forgebuilds.github.io/ForgeHQ";
+export const SITE_URL = "https://f-ai-labs.github.io/F-AI_HQ";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -18,19 +18,19 @@ const STRUCT_ID = `${SITE_URL}/#struct`;
 const organization = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
-  name: "Forge",
+  name: "F-AI",
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/forgelogo.png`,
-  sameAs: ["https://github.com/ForgeBuilds"],
+  logo: `${SITE_URL}/ORGLOGO.png`,
+  sameAs: ["https://github.com/f-ai-labs"],
 };
 
 const website = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: "Forge",
+  name: "F-AI",
   description:
-    "Forge builds Struct, a free desktop workspace for working with an AI coding agent.",
+    "F-AI builds Struct, a free desktop workspace for working with an AI coding agent.",
   publisher: { "@id": ORGANIZATION_ID },
 };
 
@@ -66,16 +66,16 @@ function breadcrumb(items: Array<{ name: string; path: string }>): Record<string
 export const seoRoutes: SeoRoute[] = [
   {
     path: "",
-    title: "Forge — Struct, a local-first AI coding agent",
+    title: "F-AI — Struct, a local-first AI coding agent",
     description:
-      "Forge builds Struct, a free desktop workspace for working with an AI coding agent. Open a project, choose your model, and review every change.",
+      "F-AI builds Struct, a free desktop workspace for working with an AI coding agent. Open a project, choose your model, and review every change.",
     changefreq: "weekly",
     priority: "1.0",
     schema: graph(organization, website, structApp),
   },
   {
     path: "products/struct",
-    title: "Struct — AI coding agent desktop workspace | Forge",
+    title: "Struct — AI coding agent desktop workspace | F-AI",
     description:
       "Struct is a lightweight, local-first desktop workspace for an AI coding agent. Review proposed edits, choose your model, and connect MCP tools.",
     changefreq: "weekly",
@@ -91,7 +91,7 @@ export const seoRoutes: SeoRoute[] = [
   },
   {
     path: "downloads",
-    title: "Download Struct for Windows, macOS, and Linux | Forge",
+    title: "Download Struct for Windows, macOS, and Linux | F-AI",
     description:
       "Download Struct for Windows, macOS, and Linux. Free to use, local-first, with no subscription and no paywall.",
     changefreq: "weekly",
@@ -107,7 +107,7 @@ export const seoRoutes: SeoRoute[] = [
   },
   {
     path: "documentation",
-    title: "Struct documentation — setup, models, and MCP | Forge",
+    title: "Struct documentation — setup, models, and MCP | F-AI",
     description:
       "Set up Struct, connect hosted providers or local Ollama models, and configure MCP tools. Guides, setup steps, and answers to common questions.",
     changefreq: "weekly",
@@ -130,19 +130,19 @@ export const seoRoutes: SeoRoute[] = [
   },
   {
     path: "contact",
-    title: "Contact Forge",
+    title: "Contact F-AI",
     description:
-      "Get in touch with the Forge team about Struct, bug reports, or partnership questions.",
+      "Get in touch with the F-AI team about Struct, bug reports, or partnership questions.",
     changefreq: "yearly",
     priority: "0.5",
     schema: graph(
       organization,
       {
         "@type": "ContactPage",
-        name: "Contact Forge",
+        name: "Contact F-AI",
         url: `${SITE_URL}/contact/`,
         description:
-          "Get in touch with the Forge team about Struct, bug reports, or partnership questions.",
+          "Get in touch with the F-AI team about Struct, bug reports, or partnership questions.",
       },
       breadcrumb([
         { name: "Home", path: "" },
@@ -152,9 +152,9 @@ export const seoRoutes: SeoRoute[] = [
   },
   {
     path: "privacypolicyandterms",
-    title: "Privacy Policy and Terms of Use | Forge",
+    title: "Privacy Policy and Terms of Use | F-AI",
     description:
-      "Read the Forge privacy policy and terms of use for the website and the Struct desktop app.",
+      "Read the F-AI privacy policy and terms of use for the website and the Struct desktop app.",
     changefreq: "yearly",
     priority: "0.3",
     schema: graph(
@@ -164,7 +164,7 @@ export const seoRoutes: SeoRoute[] = [
         name: "Privacy Policy and Terms of Use",
         url: `${SITE_URL}/privacypolicyandterms/`,
         description:
-          "Read the Forge privacy policy and terms of use for the website and the Struct desktop app.",
+          "Read the F-AI privacy policy and terms of use for the website and the Struct desktop app.",
       },
       breadcrumb([
         { name: "Home", path: "" },

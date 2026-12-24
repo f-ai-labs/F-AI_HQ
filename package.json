@@ -1,9 +1,9 @@
 {
-  "name": "forge",
+  "name": "f-ai-hq",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://forgebuilds.github.io/ForgeHQ/",
+  "homepage": "https://f-ai-labs.github.io/F-AI_HQ/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

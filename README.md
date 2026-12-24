@@ -1,9 +1,9 @@
-# Forge HQ
+# F-AI HQ
 
-Official website for **Forge** and **Struct** — a lightweight, local-first, agentic
+Official website for **F-AI** and **Struct** — a lightweight, local-first, agentic
 desktop app that brings an AI agent and real tools into a single window.
 
-Live site: https://forgebuilds.github.io/ForgeHQ/
+Live site: https://f-ai-labs.github.io/F-AI_HQ/
 
 ## What this repo is
 
@@ -27,7 +27,7 @@ features work without signing in.
 ## Pricing
 
 **Struct is free.** There are no paid plans, no subscriptions, and no
-paywall. Every feature is available to all users at no cost, and Forge does
+paywall. Every feature is available to all users at no cost, and F-AI does
 not process payments.
 
 ## Getting started
@@ -59,7 +59,7 @@ Three.js · GSAP
 
 ## Legal
 
-* [Privacy Policy & Terms of Use](https://forgebuilds.github.io/ForgeHQ/privacypolicyandterms)
+* [Privacy Policy & Terms of Use](https://f-ai-labs.github.io/F-AI_HQ/privacypolicyandterms)
 * [`LICENSE`](LICENSE) — MIT, covering this website's own source code
 * The Struct desktop app is licensed separately under the STRUCT Source-Available
   License 1.0 — see that repository's `LICENSE` file
@@ -71,4 +71,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ---
 
-Copyright © 2026 Forge
+Copyright © 2026 F-AI

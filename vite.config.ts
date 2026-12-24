@@ -107,7 +107,7 @@ function seoAndSpaFallback(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), seoAndSpaFallback()],
-  base: '/ForgeHQ/',
+  base: '/F-AI_HQ/',
   resolve: {
     alias: { '@': resolve(import.meta.dirname, 'src') },
   },

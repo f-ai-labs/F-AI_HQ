@@ -23,9 +23,9 @@ interface ReleaseInfo {
 }
 
 const RELEASE_URL =
-  "https://api.github.com/repos/ForgeBuilds/Struct/releases/latest";
-const RELEASES_PAGE = "https://github.com/ForgeBuilds/Struct/releases";
-const REPO_PAGE = "https://github.com/ForgeBuilds/Struct";
+  "https://api.github.com/repos/f-ai-labs/Struct/releases/latest";
+const RELEASES_PAGE = "https://github.com/f-ai-labs/Struct/releases";
+const REPO_PAGE = "https://github.com/f-ai-labs/Struct";
 
 type OsKey = "windows" | "linux" | "macos" | "other";
 
@@ -204,15 +204,15 @@ export default function Downloads() {
           : exe ?? msi ?? dmg ?? deb ?? appImage ?? rpm;
 
   return (
-    <main className="pb-16 sm:pb-20 lg:pb-28">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <header className="flex flex-col items-start justify-between gap-4  pb-7 pt-14 sm:pb-11 sm:pt-20 lg:flex-row lg:items-end lg:pt-24">
+    <main className="downloads-page pb-16 sm:pb-20 lg:pb-28">
+      <div className="mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12">
+        <header className="flex flex-col items-start justify-between gap-4 pb-10 pt-20 sm:pb-14 sm:pt-24 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             {/* <p className="inline-flex items-center gap-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.16em] text-faint before:h-px before:w-6 before:bg-current before:opacity-55 before:content-['']">
-              Forge / Struct
+              F-AI / Struct
             </p> */}
-            <h1 className="mt-4 text-[clamp(3.2rem,7.5vw,6rem)] font-bold leading-[0.92] tracking-[-0.038em] text-ink">
-              Downloads<span className="text-accent">.</span>
+            <h1 className="mt-4 text-[clamp(3.2rem,6vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
+              Downloads
             </h1>
             <p className="mt-5 max-w-[38rem] text-base leading-[1.72] text-muted">
               Current release builds for Windows, macOS, and Linux when packages
@@ -238,7 +238,7 @@ export default function Downloads() {
         </header>
 
         <section
-          className="mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl bg-surface p-6 shadow-soft sm:p-8 lg:flex-row lg:items-center lg:gap-8"
+          className="mt-8 flex flex-col items-start justify-between gap-5 border border-line bg-[#111015]/80 p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8"
           aria-label="Recommended download"
         >
           {loading ? (
@@ -359,7 +359,7 @@ export default function Downloads() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <section
-              className="overflow-hidden rounded-2xl bg-card shadow-soft"
+              className="overflow-hidden border border-line bg-[#111015]/80"
               aria-labelledby="windows-builds"
             >
               <div className="flex items-center gap-3 border-b border-line px-4 py-4">
@@ -401,7 +401,7 @@ export default function Downloads() {
             </section>
 
             <section
-              className="overflow-hidden rounded-2xl bg-card shadow-soft"
+              className="overflow-hidden border border-line bg-[#111015]/80"
               aria-labelledby="unix-builds"
             >
               <div className="flex items-center gap-3 border-b border-line px-4 py-4">
@@ -509,7 +509,7 @@ export default function Downloads() {
                 warning.
               </p>
               <p className="mt-2.5 text-[0.76rem] leading-[1.65] text-muted">
-                Only download Struct from this page or the official Forge GitHub
+                Only download Struct from this page or the official F-AI GitHub
                 repository. Never trust third-party builds or installers. Verify
                 the source before installing.
               </p>

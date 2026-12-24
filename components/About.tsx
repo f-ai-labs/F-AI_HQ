@@ -18,7 +18,7 @@ export default function About() {
         {/* Header */}
         <header className="pb-10">
           <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
-            About Forge
+            About F-AI
           </h1>
         </header>
 
@@ -33,7 +33,7 @@ export default function About() {
 
             <div className="mt-4 max-w-3xl space-y-4 leading-7 text-white/60">
               <p>
-                Forge is a GitHub organization where our projects,
+                F-AI is a GitHub organization where our projects,
                 releases, and issue tracking live. It isn't a separate company
                 or legal entity 
               </p>

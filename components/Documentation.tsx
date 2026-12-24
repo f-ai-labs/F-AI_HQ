@@ -476,7 +476,7 @@ export default function Documentation() {
 
             <DocSection id="installation" title="Installation">
               <p>
-                Struct is distributed through GitHub Releases or through <a href = "https://forgebuilds.github.io/ForgeHQ/downloads">here</a>. Use the Downloads
+                Struct is distributed through GitHub Releases or through <a href = "https://f-ai-labs.github.io/F-AI_HQ/downloads">here</a>. Use the Downloads
                 page to get the installer for your operating system, or build the
                 application from source if you need unreleased changes.
               </p>
@@ -1126,7 +1126,7 @@ First inspect the relevant files and summarize your plan before editing.`}</Code
                 <li>Credentials, private URLs, or personal information.</li>
                 <li>Temporary task details that will soon be stale.</li>
               </ul>
-              <CodeBlock label="Example project instructions">{`Project: Forge website (React + TypeScript + Vite).
+              <CodeBlock label="Example project instructions">{`Project: F-AI website (React + TypeScript + Vite).
 
 Conventions:
 - Use the existing design tokens and component patterns.
@@ -1675,7 +1675,7 @@ ollama serve`}</CodeBlock>
 
             <DocSection id="accounts" title="Accounts">
               <p>
-                The Forge website and Struct use the same account system. Signing
+                The F-AI website and Struct use the same account system. Signing
                 in on the website gives you access to your profile, so everything
                 follows you between the site and the app.
               </p>
@@ -1899,7 +1899,7 @@ ollama serve`}</CodeBlock>
                 Development requires {devRequirements.join(", ")}. Then clone
                 the official repository and start the development shell.
               </p>
-              {/* <CodeBlock label="Development setup">{`git clone https://github.com/ForgeBuilds/Struct.git
+              {/* <CodeBlock label="Development setup">{`git clone https://github.com/f-ai-labs/Struct.git
 cd Struct
 npm install
 npm run dev:electron`}</CodeBlock> */}
@@ -1908,7 +1908,7 @@ npm run dev:electron`}</CodeBlock> */}
                   username="User"
                   enableSound={false}
                   commands={[
-                    "git clone https://github.com/ForgeBuilds/Struct.git",
+                    "git clone https://github.com/f-ai-labs/Struct.git",
                     "cd Neo",
                     "npm install",
                     "npm run dev:electron",
@@ -2018,7 +2018,7 @@ npm run dev:electron`}</CodeBlock> */}
                 Development began in May 2026. The project source, releases, and
                 issue tracking live on{" "}
                 <a
-                  href="https://github.com/ForgeBuilds/Struct"
+                  href="https://github.com/f-ai-labs/Struct"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

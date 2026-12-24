@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import icon from "../src/assets/forgelogo.jpg";
+import icon from "../src/assets/ORGLOGO.png";
 import AccountMenu from "./AccountMenu";
 import { IoArrowForward, IoClose, IoLogoGithub, IoMenu } from "react-icons/io5";
 
@@ -39,20 +39,20 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-0 z-50 bg-transparent"
+      className="sticky top-0 z-50 border-b border-white/10 bg-[#09080d]/85 backdrop-blur-md"
     >
-      <div className="relative mx-auto flex h-[4.4rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+      <div className="relative mx-auto flex h-[4.35rem] w-full max-w-[86rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <Link
           to="/"
-          aria-label="Forge — home"
-          className="inline-flex items-center gap-2.5 font-sans text-[1.35rem] tracking-[-0.01em] text-ink"
+          aria-label="F-AI — home"
+          className="inline-flex items-center gap-2.5 font-sans text-[1.05rem] font-semibold tracking-[-0.02em] text-ink"
         >
           <img
             src={icon}
-            alt="Forge logo"
-            className="block h-[1.95rem] w-[1.95rem] rounded-[0.45rem] object-cover shadow-sm"
+            alt="F-AI logo"
+            className="block h-8 w-8 object-contain"
           />
-          <span>Forge</span>
+          <span>F-AI</span>
         </Link>
 
         <div className="hidden items-center gap-1 min-[861px]:flex">
@@ -61,7 +61,7 @@ export default function Navbar() {
               key={label}
               to={href}
               aria-current={isActive(href) ? "page" : undefined}
-              className="relative inline-flex items-center px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-ink aria-[current=page]:after:content-['']"
+              className="relative inline-flex items-center px-3 py-2 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
             >
               {label}
             </Link>
@@ -71,10 +71,10 @@ export default function Navbar() {
         <div className="hidden items-center gap-2.5 min-[861px]:flex">
           <AccountMenu />
           <a
-            href="https://github.com/ForgeBuilds/Struct"
+            href="https://github.com/f-ai-labs/Struct"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[2.45rem] items-center gap-1.5 rounded-[0.55rem] bg-ink px-3.5 py-2 text-[0.83rem] font-medium text-cream transition hover:-translate-y-px hover:bg-(--fill-2)"
+            className="inline-flex min-h-[2.45rem] items-center gap-1.5 rounded-sm border border-line-strong px-3.5 py-2 text-[0.83rem] font-medium text-ink transition hover:border-ink hover:bg-ink hover:text-cream"
           >
             <IoLogoGithub className="h-4 w-4" aria-hidden="true" />
             <span>GitHub</span>
@@ -116,7 +116,7 @@ export default function Navbar() {
             <div className="mt-1.5 flex flex-wrap items-center gap-2 border-t border-line px-1 pb-1 pt-3">
               <AccountMenu variant="mobile" />
               <a
-                href="https://github.com/ForgeBuilds/Struct"
+                href="https://github.com/f-ai-labs/Struct"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[2.35rem] items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-3.5 py-2 text-[0.82rem] font-medium text-cream transition hover:-translate-y-px hover:bg-white/10"

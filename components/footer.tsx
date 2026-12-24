@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaInstagram } from "react-icons/fa6";
-import icon from "../src/assets/forgelogo.jpg";
+import icon from "../src/assets/ORGLOGO.png";
 
 const productLinks = [
   { label: "Struct", href: "/products/struct" },
@@ -8,15 +8,15 @@ const productLinks = [
   { label: "Documentation", href: "/documentation" },
 ];
 
-const forgeLinks = [
+const faiLinks = [
   { label: "Contact", href: "/contact" },
   { label: "Privacy & terms", href: "/privacypolicyandterms" },
 ];
 
 export default function Footer() {
   return (
-    <footer className=" bg-transparent py-34 sm:py-26 lg:py-46">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+    <footer className="border-t border-line bg-[#09080d]/70">
+      <div className="mx-auto w-full max-w-[86rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12">
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
@@ -26,19 +26,19 @@ export default function Footer() {
               <img
                 src={icon}
                 alt=""
-                className="block h-[1.95rem] w-[1.95rem] rounded-[0.45rem] object-cover shadow-sm"
+                className="block h-8 w-8 object-contain"
               />
-              <span>Forge</span>
+              <span>F-AI</span>
             </Link>
             <p className="mt-4 max-w-xs text-[0.82rem] leading-[1.7] text-muted">
               (Not an actual legal entity, just a github org lol)
             </p>
             <div className="mt-5 flex gap-2">
               <a
-                href="https://github.com/ForgeBuilds"
+                href="https://github.com/f-ai-labs"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forge on GitHub"
+                aria-label="F-AI on GitHub"
                 className="grid h-[2.2rem] w-[2.2rem] place-items-center rounded-[0.45rem] text-muted transition-colors hover:bg-surface hover:text-ink"
               >
                 <FaGithub />
@@ -47,7 +47,7 @@ export default function Footer() {
                 href="https://www.instagram.com/forgebuilds1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Forge on Instagram"
+                aria-label="F-AI on Instagram"
                 className="grid h-[2.2rem] w-[2.2rem] place-items-center rounded-[0.45rem] text-muted transition-colors hover:bg-surface hover:text-ink"
               >
                 <FaInstagram />
@@ -72,9 +72,9 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-3 font-mono text-[0.58rem] font-medium uppercase tracking-[0.15em] text-faint">
-              Forge
+              F-AI
             </h3>
-            {forgeLinks.map(({ label, href }) => (
+            {faiLinks.map(({ label, href }) => (
               <Link
                 key={label}
                 to={href}
@@ -84,7 +84,7 @@ export default function Footer() {
               </Link>
             ))}
             <a
-              href="https://github.com/ForgeBuilds"
+              href="https://github.com/f-ai-labs"
               target="_blank"
               rel="noopener noreferrer"
               className="block py-1 text-[0.84rem] text-muted transition-colors hover:text-ink"
@@ -94,8 +94,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 pt-5 text-[0.72rem] text-faint sm:flex-row sm:items-center lg:mt-16">
-          <span>© {new Date().getFullYear()} Forge. All rights reserved.</span>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-5 text-[0.72rem] text-faint sm:flex-row sm:items-center">
+          <span>© {new Date().getFullYear()} F-AI. All rights reserved.</span>
           <span>Struct is free to use</span>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to Forge HQ.
+Thanks for your interest in contributing to F-AI HQ.
 
 ## How to contribute
 

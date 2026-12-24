@@ -6,8 +6,6 @@ import {
   useLocation,
 } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-import { ShootingStars } from "../components/ui/shooting-stars";
-import { StarsBackground } from "../components/ui/stars-background";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import AuthModal from "../components/AuthModal";
@@ -35,19 +33,10 @@ function PageContent() {
   return (
     
     <div className="relative min-h-screen overflow-clip">
-      {/* Aceternity UI star field on a true-black base, click-transparent so
-          it never affects layout or interaction. */}
       <div
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#09090b]"
         aria-hidden="true"
-      >
-        <StarsBackground className="absolute inset-0 h-full w-full" starDensity={0.0048} />
-        <ShootingStars
-          className="absolute inset-0 h-full w-full"
-          starColor="#ffffff"
-          trailColor="#f91616"
-        />
-      </div>
+      />
 
       <Navbar />
 
@@ -126,7 +115,7 @@ function PageContent() {
                     Error 404
                   </p>
                   <h1 className="mt-4 max-w-4xl text-balance text-[clamp(3.2rem,7.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.038em] text-ink">
-                    Lost in the forge.
+                    Lost in the f-ai.
                   </h1>
                   <p className="mt-6 max-w-[38rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
                     This page doesn&apos;t exist. It may have moved, or the link

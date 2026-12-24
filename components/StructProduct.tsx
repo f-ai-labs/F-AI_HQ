@@ -1,173 +1,208 @@
 import { Link } from "react-router-dom";
 import { IoArrowForward, IoLogoGithub } from "react-icons/io5";
-import chatPreview from "../src/assets/chat.png";
-import { MacbookScroll } from "./ui/macbook-scroll";
+import structVideo from "../src/assets/v1.19.0.mp4";
 import { MaintenanceBanner } from "./alert";
 
-const STRUCT_URL = "https://github.com/ForgeBuilds/Struct";
-
-// const features = [
-//   {
-//     number: "01",
-//     title: "Works in your workspace",
-//     body: "Open a project folder and let the agent read, search, and edit files there. You choose which workspace to open.",
-//   },
-//   {
-//     number: "02",
-//     title: "Review edits first",
-//     body: "Inspect the proposed changes before accepting them. File and directory deletions require confirmation.",
-//   },
-//   {
-//     number: "03",
-//     title: "Choose your model",
-//     body: "Connect a supported hosted provider or run a local model through Ollama.",
-//   },
-//   {
-//     number: "04",
-//     title: "Connect MCP tools",
-//     body: "Add compatible MCP servers and review the tools they make available to Struct.",
-//   },
-// ];
-
-const primaryButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
-const quietButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/10";
-// const eyebrow =
-  // "inline-flex items-center gap-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.16em] text-faint before:h-px before:w-6 before:bg-current before:opacity-55 before:content-['']";
+const STRUCT_URL = "https://github.com/f-ai-labs/Struct";
 
 export default function StructProduct() {
   return (
     <div className="relative overflow-clip">
-      <MaintenanceBanner message="Github and google login methods are currently down. Stay updated!"  variant="info" />
+      <MaintenanceBanner message="GitHub and Google login methods are currently down. Stay updated!" variant="info" />
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-0 pt-16 sm:px-6 sm:pt-20 lg:pt-28">
-        <div className="rise max-w-4xl">
-          {/* <p>Forge / Product</p> */}
-
-          <h1 className="mt-5 text-[clamp(4rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.065em] text-ink">
-           <span> Struct</span>
-          </h1>
-
-          <p className="mt-6 max-w-[40rem] text-[clamp(1.05rem,1.8vw,1.22rem)] leading-[1.7] text-muted">
-            A lightweight desktop workspace for working with an AI coding agent.
-            Open a project, choose a model, and stay close to every change.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            <Link to="/downloads" className={primaryButton}>
-              Get Struct
-              <IoArrowForward aria-hidden="true" />
-            </Link>
-            <Link to="/documentation" className={quietButton}>
-              Read the guide
-            </Link>
-            <a
-              href={STRUCT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={quietButton}
-            >
-              <IoLogoGithub aria-hidden="true" />
-              Repository
-            </a>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-y-1 font-calibri text-[0.64rem] uppercase tracking-[0.1em] text-faint [&>span+span]:before:mx-2.5 [&>span+span]:before:text-faint [&>span+span]:before:content-['·']">
-          </div>
-        </div>
-      </section>
-
-      <section className="relative">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
-          {/* <span className={monoLabel}>Struct / 01</span> */}
-        </div>
-        <MacbookScroll
-          src={chatPreview}
-          showGradient={false}
-          badge={
-            <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-faint">
-              Struct
-            </span>
-          }
-          title={
-            <span className="text-ink">
-              Your workspace, in focus.
-              <br />
-              <span className="text-muted">Every edit stays reviewable</span>
-            </span>
-          }
-        />
-      </section>
-
-      <section className=" py-11 sm:py-10 lg:py-18">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-5 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-          <div className="lg:sticky lg:top-24">
-            <p>How it works</p>
-            <h2 className="mt-4 text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.038em] text-ink">
-              Useful tools.
-              <br />
-              <span className="text-faint">Clear decisions.</span>
-            </h2>
-            <p className="mt-4 max-w-sm text-[0.95rem] leading-[1.72] text-muted">
-              Struct stays close to the work. It can inspect a real folder, but
-              every consequential change is yours to approve.
-            </p>
-          </div>
-
-          {/* <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
-            {features.map((feature) => (
-              <article
-                className="border-line py-6 lg:[&:nth-last-child(-n+2)]:border-b"
-                key={feature.number}
-              >
-                <span className="font-mono text-[0.64rem] tracking-[0.08em] text-faint">
-                  {feature.number}
-                </span>
-                <h3 className="mt-3.5 text-[1.45rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-[0.9rem] leading-[1.7] text-muted">
-                  {feature.body}
-                </p>
-              </article>
-            ))}
-          </div> */}
-        {/* </div>
-      </section>
-
-      <section className="bg-night text-cream">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 py-16 sm:px-6 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:py-28">
+      <section className="mx-auto w-full max-w-[86rem] px-5 pb-14 pt-20 sm:px-8 lg:px-12 lg:pb-20 lg:pt-28">
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="inline-flex items-center gap-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.16em] text-cream/50 before:h-px before:w-6 before:bg-current before:opacity-55 before:content-['']">
-              No subscription
-            </p>
-            <h2 className="mt-4 max-w-[40rem] text-[clamp(2.6rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.038em] text-cream">
-              Struct is free to use<span className="text-[#e7a077]">.</span>
-            </h2>
-            <p className="mt-4 max-w-[32rem] text-[0.95rem] leading-[1.7] text-cream/60">
-              A Struct account is optional for local features. Account features
-              include cloud sync and encrypted provider-key storage.
-            </p>
-          </div> */}
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">F-AI / Struct 1.19</p>
+            <h1 className="mt-5 text-[clamp(4rem,10vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.07em] text-ink">
+              Struct
+            </h1>
+          </div>
+          <p className="max-w-sm pb-1 text-[1.05rem] leading-7 text-muted lg:text-right">
+            A desktop workspace for staying close to AI-assisted code.
+          </p>
+        </div>
 
-          <div className="flex flex-wrap gap-2.5 pb-1">
-            <Link
-              to="/downloads"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-cream px-4 py-2.5 text-sm font-medium text-night transition hover:-translate-y-px hover:bg-card"
+        <div className="mt-12 flex flex-wrap gap-2.5">
+          <Link
+            to="/downloads"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 text-sm font-medium text-cream transition hover:bg-[#d7d7d2] hover:text-[#09090b]"
+          >
+            Get Struct <IoArrowForward aria-hidden="true" />
+          </Link>
+          <Link
+            to="/documentation"
+            className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-4 text-sm font-medium text-ink transition hover:border-ink"
+          >
+            Documentation
+          </Link>
+          <a
+            href={STRUCT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-line-strong px-4 text-sm font-medium text-ink transition hover:border-ink"
+          >
+            <IoLogoGithub aria-hidden="true" /> Repository
+          </a>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[96rem] px-3 sm:px-5 lg:px-8">
+        <div className="overflow-hidden border border-line bg-black">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="block aspect-video w-full object-contain"
+          >
+            <source src={structVideo} type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[86rem] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="grid gap-px border border-line bg-line lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="bg-[#0d0b12] p-5 sm:p-7">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">Cumulative tokens</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">Long-session resend volume</h2>
+              </div>
+              <p className="hidden font-mono text-xs text-faint sm:block">60 rounds</p>
+            </div>
+            <BenchmarkChart />
+          </div>
+          <div className="grid bg-[#0d0b12]">
+            {[
+              ["Final resend", "95k", "15.6k", "83.5% less"],
+              ["Cumulative tokens", "2.80m", "590k", "78.9% less"],
+              ["Session cost", "$8.41", "$1.77", "78.9% less"],
+            ].map(([label, baseline, struct, saving]) => (
+              <div key={label} className="grid grid-cols-[1fr_auto] items-end gap-4 border-b border-line p-5 last:border-b-0 sm:p-7">
+                <div>
+                  <p className="text-sm text-muted">{label}</p>
+                  <p className="mt-2 font-mono text-[0.68rem] text-faint">
+                    {baseline} baseline
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-2xl font-semibold tracking-[-0.04em] text-ink">{struct}</p>
+                  <p className="mt-1 font-mono text-[0.68rem] text-faint">{saving}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[86rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
+        <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">01 / The workspace</p>
+          <div>
+            <h2 className="max-w-4xl text-[clamp(3.2rem,7vw,7rem)] font-semibold leading-[0.88] tracking-[-0.07em] text-ink">
+              The project stays in view.
+            </h2>
+            <p className="mt-8 max-w-2xl text-[1.08rem] leading-8 text-muted">
+              Open a real folder, choose a model, and follow the agent&apos;s work. Struct
+              keeps files, tools, messages, and approval states in one native workspace.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-line">
+        <div className="mx-auto grid w-full max-w-[86rem] grid-cols-1 px-5 sm:px-8 lg:grid-cols-3 lg:px-12">
+          {[
+            ["01", "Choose the model", "Use a hosted provider or connect a compatible local runtime."],
+            ["02", "Follow the tools", "Read tool calls, results, and agent activity as the task unfolds."],
+            ["03", "Approve the change", "Review proposed edits and consequential actions before they run."],
+          ].map(([number, title, body], index) => (
+            <article
+              key={number}
+              className={`py-12 lg:min-h-72 lg:px-8 ${index > 0 ? "border-t border-line lg:border-l lg:border-t-0" : ""}`}
             >
-              View downloads
-              <IoArrowForward aria-hidden="true" />
-            </Link>
+              <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">{number}</p>
+              <h3 className="mt-16 text-2xl font-medium tracking-[-0.03em] text-ink">{title}</h3>
+              <p className="mt-4 max-w-sm leading-7 text-muted">{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[86rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+          <h2 className="text-[clamp(3.2rem,8vw,8rem)] font-semibold leading-[0.84] tracking-[-0.075em] text-ink">
+            Provider independent.
+          </h2>
+          <div>
+            <p className="max-w-xl text-[1.08rem] leading-8 text-muted">
+              Cloud or local, one workspace. Configure API keys, compatible endpoints,
+              model names, and runtimes without changing the way you work.
+            </p>
             <Link
               to="/documentation"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-cream/25 px-4 py-2.5 text-sm font-medium text-cream transition hover:-translate-y-px hover:border-cream/50 hover:bg-cream/5"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent"
             >
-              Setup instructions
+              Provider guide <IoArrowForward aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-[86rem] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-12">
+          <div>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">No subscription</p>
+            <h2 className="mt-5 text-[clamp(3rem,7vw,6rem)] font-semibold leading-[0.88] tracking-[-0.065em]">
+              Struct is free to use
+            </h2>
+          </div>
+          <Link
+            to="/downloads"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-ink px-4 text-sm font-medium text-cream transition hover:bg-[#d7d7d2] hover:text-[#09090b]"
+          >
+            View downloads <IoArrowForward aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>
+  );
+}
+
+function BenchmarkChart() {
+  const width = 760;
+  const height = 250;
+  const left = 52;
+  const right = 12;
+  const top = 12;
+  const bottom = 28;
+  const max = 2_800_000;
+  const rounds = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+  const baseline = [24117, 83217, 180909, 312386, 477651, 725369, 982965, 1286352, 1553385, 2002884, 2340779, 2802555];
+  const struct = [17144, 44529, 79743, 118339, 161696, 217207, 269337, 314831, 390302, 443571, 528925, 589903];
+  const x = (round: number) => left + ((width - left - right) * (round - 5)) / 55;
+  const y = (tokens: number) => top + (height - top - bottom) * (1 - tokens / max);
+  const points = (series: number[]) => series.map((tokens, index) => `${x(rounds[index])},${y(tokens)}`).join(" ");
+
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="mt-6 w-full" role="img" aria-label="Cumulative benchmark comparing full resend and Struct">
+      {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
+        const gridY = top + (height - top - bottom) * (1 - fraction);
+        return (
+          <g key={fraction}>
+            <line x1={left} x2={width - right} y1={gridY} y2={gridY} stroke="rgba(247,243,234,.12)" />
+            <text x={left - 8} y={gridY + 4} textAnchor="end" fontSize="10" fill="#9a9a94">
+              {fraction === 0 ? "0" : `${Math.round((max * fraction) / 1000)}k`}
+            </text>
+          </g>
+        );
+      })}
+      <polyline fill="none" stroke="#777777" strokeWidth="2" points={points(baseline)} />
+      <polyline fill="none" stroke="#d7d7d2" strokeWidth="3" points={points(struct)} />
+      <text x={left} y={height - 5} fontSize="10" fill="#9a9a94">round 5</text>
+      <text x={width - right} y={height - 5} textAnchor="end" fontSize="10" fill="#9a9a94">round 60</text>
+    </svg>
   );
 }

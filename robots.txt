@@ -5,4 +5,4 @@ Allow: /
 Disallow: /account
 Disallow: /Account
 
-Sitemap: https://forgebuilds.github.io/ForgeHQ/sitemap.xml
+Sitemap: https://f-ai.github.io/FH/sitemap.xml

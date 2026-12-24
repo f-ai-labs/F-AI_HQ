@@ -5,4 +5,4 @@ Allow: /
 Disallow: /account
 Disallow: /Account
 
-Sitemap: https://f-ai.github.io/FH/sitemap.xml
+Sitemap: https://f-ai-labs.github.io/F-AI_HQ/sitemap.xml

@@ -17,6 +17,7 @@ const Contact = lazy(() => import("../components/Contact"));
 const Documentation = lazy(() => import("../components/Documentation"));
 const Home = lazy(() => import("../components/Home"));
 const StructProduct = lazy(() => import("../components/StructProduct"));
+const Benchmarks = lazy(() => import("../components/Benchmarks"));
 const AccountPage = lazy(() => import("../components/AccountPage"));
 
 function ScrollToTop() {
@@ -56,6 +57,11 @@ function PageContent() {
             <Route
               path="/products/struct"
               element={<StructProduct />}
+            />
+
+            <Route
+              path="/benchmarks"
+              element={<Benchmarks />}
             />
 
             {/* Downloads */}

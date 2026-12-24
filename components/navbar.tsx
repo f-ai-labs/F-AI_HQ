@@ -7,6 +7,7 @@ import { IoArrowForward, IoClose, IoLogoGithub, IoMenu } from "react-icons/io5";
 
 const navigation = [
   { label: "Struct", href: "/products/struct" },
+  { label: "Benchmarks", href: "/benchmarks" },
   { label: "Docs", href: "/documentation" },
   { label: "Downloads", href: "/downloads" },
   { label: "Contact", href: "/contact" },

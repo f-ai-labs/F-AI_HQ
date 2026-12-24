@@ -129,6 +129,28 @@ export const seoRoutes: SeoRoute[] = [
     ),
   },
   {
+    path: "benchmarks",
+    title: "Struct Context Benchmarks",
+    description:
+      "Explore Struct context benchmarks and an explicitly labeled interactive context estimator.",
+    changefreq: "monthly",
+    priority: "0.7",
+    schema: graph(
+      organization,
+      {
+        "@type": "WebPage",
+        name: "Struct Context Benchmarks",
+        url: `${SITE_URL}/benchmarks/`,
+        description:
+          "Explore Struct context benchmarks and an explicitly labeled interactive context estimator.",
+      },
+      breadcrumb([
+        { name: "Home", path: "" },
+        { name: "Benchmarks", path: "benchmarks" },
+      ]),
+    ),
+  },
+  {
     path: "contact",
     title: "Contact F-AI",
     description:

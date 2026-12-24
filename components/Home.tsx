@@ -31,36 +31,57 @@ export default function Home() {
       <section className="mx-auto w-full max-w-[86rem] px-5 pt-10 sm:px-8 lg:px-12 lg:pt-14">
         <div className="grid gap-8 border-b border-line pb-12 lg:grid-cols-[0.42fr_0.58fr] lg:items-end">
           <div>
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">Benchmark / default coding session</p>
+            <p className="font-calibri text-[0.68rem] uppercase tracking-[0.18em] text-faint">Struct context benchmark</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] text-ink">
+              How much conversation context is resent?
+            </h2>
             <p className="mt-4 max-w-md text-[0.95rem] leading-7 text-muted">
-              Cumulative resend volume in Struct&apos;s context pipeline.
+              Reference run: a 60-turn synthetic coding session from the Neo benchmark tool.
+              This chart compares cumulative input tokens billed; lower is better. The baseline
+              resends conversation history, while Struct applies its context-conservation pipeline.
             </p>
+            <p className="mt-3 max-w-md text-xs leading-5 text-faint">
+              Provider-independent token estimates, not a provider bill or a measured
+              third-party-product comparison. Timing and provider counts can vary.
+            </p>
+            <Link to="/benchmarks" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-[#58d68d]">
+              Change the session and explore the benchmarks <IoArrowForward aria-hidden="true" />
+            </Link>
           </div>
           <div className="border border-line bg-[#0d0b12]/70 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-medium text-ink">Tokens billed</p>
+              <p className="text-sm font-medium text-ink">Cumulative tokens billed</p>
               <p className="font-mono text-xs text-faint">60 rounds</p>
             </div>
             <BenchmarkChart />
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-              <span className="flex items-center gap-2"><i className="h-px w-5 bg-[#777777]" /> Full resend</span>
-              <span className="flex items-center gap-2"><i className="h-0.5 w-5 bg-[#d7d7d2]" /> Struct</span>
+              <span className="flex items-center gap-2"><i className="h-0.5 w-5 bg-[#ff6b6b]" /> Full resend baseline</span>
+              <span className="flex items-center gap-2"><i className="h-0.5 w-5 bg-[#58d68d]" /> Struct conserve + compact</span>
             </div>
           </div>
+        </div>
+        <div className="grid gap-px border-x border-b border-line bg-line sm:grid-cols-3">
+          {[
+            ["83.5%", "Less context at the final round"],
+            ["78.9%", "Less cumulative input in this model"],
+            ["2.80m → 590k", "Cumulative tokens: baseline → Struct"],
+          ].map(([value, label]) => (
+            <div key={label} className="bg-[#0d0b12] p-5">
+              <p className="text-2xl font-semibold tracking-[-0.04em] text-ink">{value}</p>
+              <p className="mt-2 text-xs leading-5 text-muted">{label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-[86rem] px-5 pb-20 pt-20 sm:px-8 lg:px-12 lg:pb-28 lg:pt-28">
         <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,.75fr)]">
           <div className="rise">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent">
-              F-AI / independent software lab
-            </p>
-            <h1 className="mt-6 max-w-5xl text-balance text-[clamp(4rem,9vw,8.8rem)] font-semibold leading-[0.82] tracking-[-0.07em] text-ink">
-              Sky&apos;s the
-              <br />
-              <span className="text-muted">limit</span>
-            </h1>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent" />
+            {/* <h1 className="mt-6 max-w-5xl text-balance text-[clamp(4rem,9vw,8.8rem)] font-semibold leading-[0.82] tracking-[-0.07em] text-ink">
+
+
+            </h1> */}
           </div>
 
           <div className="rise rise-delay-1 pb-1">
@@ -198,8 +219,8 @@ function BenchmarkChart() {
           </g>
         );
       })}
-      <polyline fill="none" stroke="#777777" strokeWidth="2" points={points(baseline)} />
-      <polyline fill="none" stroke="#d7d7d2" strokeWidth="3" points={points(struct)} />
+      <polyline fill="none" stroke="#ff6b6b" strokeWidth="2" points={points(baseline)} />
+      <polyline fill="none" stroke="#58d68d" strokeWidth="3" points={points(struct)} />
       <text x={left} y={height - 6} fontSize="10" fill="#9a9a94">round 5</text>
       <text x={width - right} y={height - 6} textAnchor="end" fontSize="10" fill="#9a9a94">round 60</text>
     </svg>

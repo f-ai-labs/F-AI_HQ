@@ -73,6 +73,10 @@ export default function StructProduct() {
               <p className="hidden font-mono text-xs text-faint sm:block">60 rounds</p>
             </div>
             <BenchmarkChart />
+            <p className="mt-3 text-xs leading-5 text-faint">
+              Reference run from the Neo benchmark: 60-turn synthetic coding session,
+              200k-token context, $3/1M input tokens. Token estimates are provider-independent.
+            </p>
           </div>
           <div className="grid bg-[#0d0b12]">
             {[

@@ -25,6 +25,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://f-ai-labs.github.io/F-AI_HQ/benchmarks/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://f-ai-labs.github.io/F-AI_HQ/contact/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>

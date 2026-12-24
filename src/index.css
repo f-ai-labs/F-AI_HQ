@@ -3179,10 +3179,13 @@ img {
 @media (max-width: 860px) {
   .docs-layout {
     grid-template-columns: 1fr;
+    width: calc(100% - 1.5rem);
+    gap: 1.5rem;
   }
 
   .docs-sidebar {
     position: static;
+    display: none;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding: 0 0 1.25rem;
@@ -3191,7 +3194,64 @@ img {
   .docs-header,
   .legal-page article > header,
   .legal-page article > section {
-    padding: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .docs-page {
+    padding-top: 2.25rem;
+  }
+
+  .docs-mobile-nav {
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-mobile-nav .field {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .docs-header h1 {
+    font-size: clamp(2.35rem, 12vw, 3.35rem);
+  }
+
+  .docs-header p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .docs-quick {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-quick-card {
+    padding: 1rem;
+  }
+
+  .docs-quick-card strong {
+    font-size: 1rem;
+  }
+
+  .docs-quick-card p {
+    font-size: 0.88rem;
+  }
+
+  .doc-section {
+    padding-block: 2.25rem;
+  }
+
+  .doc-section h2 {
+    font-size: 1.85rem;
+  }
+
+  .doc-section h3 {
+    font-size: 1.08rem;
+  }
+
+  .doc-section p,
+  .doc-section li {
+    font-size: 0.94rem;
+    line-height: 1.68;
   }
 
   .legal-page article > header {

@@ -106,6 +106,32 @@ export const seoRoutes: SeoRoute[] = [
     ),
   },
   {
+    path: "products/struct-mobile",
+    title: "Struct Mobile — AI agent companion for Android | F-AI",
+    description:
+      "Struct Mobile is F-AI's phone-first companion for chat, native tools, approvals, agent swarms, and shared account data.",
+    changefreq: "monthly",
+    priority: "0.8",
+    schema: graph(
+      organization,
+      {
+        "@type": "SoftwareApplication",
+        name: "Struct Mobile",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Android",
+        url: `${SITE_URL}/products/struct-mobile/`,
+        description:
+          "A phone-first companion for Struct with native tools, approvals, agent swarms, and shared account data.",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+      breadcrumb([
+        { name: "Home", path: "" },
+        { name: "Struct Mobile", path: "products/struct-mobile" },
+      ]),
+    ),
+  },
+  {
     path: "documentation",
     title: "Struct documentation — setup, models, and MCP | F-AI",
     description:

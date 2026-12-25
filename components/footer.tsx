@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaInstagram } from "react-icons/fa6";
-import icon from "../src/assets/ORGLOGO.png";
+import icon from "../src/assets/ORGLOGO-transparent.png";
 
 const productLinks = [
   { label: "Struct", href: "/products/struct" },
+  { label: "Struct Mobile", href: "/products/struct-mobile" },
   { label: "Downloads", href: "/downloads" },
   { label: "Documentation", href: "/documentation" },
 ];
@@ -15,7 +16,7 @@ const faiLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-[#09080d]/70">
+    <footer className="border-t border-line bg-[var(--bg)]">
       <div className="mx-auto w-full max-w-[86rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12">
           <div className="sm:col-span-2 lg:col-span-1">
@@ -26,7 +27,8 @@ export default function Footer() {
               <img
                 src={icon}
                 alt=""
-                className="block h-8 w-8 object-contain"
+                className="block h-6 w-auto object-contain"
+                style={{ filter: "var(--logo-filter)" }}
               />
               <span>F-AI</span>
             </Link>

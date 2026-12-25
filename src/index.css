@@ -2714,7 +2714,6 @@ img {
 
 .legal-summary p {
   margin: 0.6rem 0 0;
-  color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.75;
 }
@@ -3173,7 +3172,7 @@ img {
 
 .legal-summary {
   border-radius: 0;
-  background: rgba(13, 11, 18, 0.72);
+  background: rgba(255, 255, 255, 0);
 }
 
 @media (max-width: 860px) {

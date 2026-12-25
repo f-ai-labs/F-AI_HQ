@@ -24,7 +24,7 @@ export default function Contact() {
 
         <div className="grid gap-px border-b border-line bg-line lg:grid-cols-2">
           <a
-            className="group grid min-h-64 grid-cols-[auto_1fr_auto] items-start gap-5 bg-[#0d0b12] p-6 transition-colors hover:bg-[#15131a] sm:p-8"
+            className="group grid min-h-64 grid-cols-[auto_1fr_auto] items-start gap-5 bg-[var(--surface)] p-6 transition-colors hover:bg-[var(--surface-2)] sm:p-8"
             href={`${STRUCT_REPO}/issues`}
             target="_blank"
             rel="noopener noreferrer"
@@ -39,7 +39,7 @@ export default function Contact() {
           </a>
 
           <a
-            className="group grid min-h-64 grid-cols-[auto_1fr_auto] items-start gap-5 border-t border-line bg-[#0d0b12] p-6 transition-colors hover:bg-[#15131a] sm:p-8 lg:border-l lg:border-t-0"
+            className="group grid min-h-64 grid-cols-[auto_1fr_auto] items-start gap-5 border-t border-line bg-[var(--surface)] p-6 transition-colors hover:bg-[var(--surface-2)] sm:p-8 lg:border-l lg:border-t-0"
             href={`mailto:${EMAIL}`}
           >
             <IoMailOutline className="mt-1 text-xl text-ink" aria-hidden="true" />

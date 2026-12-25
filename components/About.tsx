@@ -12,7 +12,7 @@ const projects = [
 
 export default function About() {
   return (
-    <main className="min-h-screen text-white">
+    <main className="min-h-screen text-ink">
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
 
         {/* Header */}
@@ -31,7 +31,7 @@ export default function About() {
               Who we are
             </h2>
 
-            <div className="mt-4 max-w-3xl space-y-4 leading-7 text-white/60">
+            <div className="mt-4 max-w-3xl space-y-4 leading-7 text-muted">
               <p>
                 F-AI is a GitHub organization where our projects,
                 releases, and issue tracking live. It isn't a separate company
@@ -57,11 +57,11 @@ export default function About() {
               {projects.map((p) => {
                 const inner = (
                   <>
-                    <span className="block font-medium text-white/90">
+                    <span className="block font-medium text-ink">
                       {p.name}
                     </span>
 
-                    <span className="mt-1 block max-w-3xl leading-7 text-white/60">
+                    <span className="mt-1 block max-w-3xl leading-7 text-muted">
                       {p.body}
                     </span>
                   </>
@@ -74,14 +74,14 @@ export default function About() {
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block transition hover:text-white"
+                        className="block transition hover:text-ink"
                       >
                         {inner}
                       </a>
                     ) : (
                       <Link
                         to={p.href}
-                        className="block transition hover:text-white"
+                        className="block transition hover:text-ink"
                       >
                         {inner}
                       </Link>
@@ -98,7 +98,7 @@ export default function About() {
               How we work
             </h2>
 
-            <div className="mt-4 max-w-3xl space-y-4 leading-7 text-white/60">
+            <div className="mt-4 max-w-3xl space-y-4 leading-7 text-muted">
               <p>
                 Everything is built in the open. Repositories are public,
                 releases are published on GitHub, and issues are the front door
@@ -119,12 +119,12 @@ export default function About() {
               Get in touch
             </h2>
 
-            <p className="mt-4 max-w-3xl leading-7 text-white/60">
+            <p className="mt-4 max-w-3xl leading-7 text-muted">
               For questions, collaboration opportunities, or project inquiries,
               open an issue in the relevant repository or reach out on the{" "}
               <Link
                 to="/contact"
-                className="text-white/90 underline decoration-white/30 underline-offset-4 transition hover:decoration-white/70"
+                className="text-ink underline decoration-line-strong underline-offset-4 transition hover:decoration-ink"
               >
                 contact page
               </Link>

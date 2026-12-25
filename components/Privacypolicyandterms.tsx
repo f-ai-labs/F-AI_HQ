@@ -1,9 +1,9 @@
 export default function Legal() {
   return (
-    <main className="legal-page">
+    <main className="legal-page !bg-transparent">
       <div className="legal-shell">
         <article>
-          <header>
+          <header className="!bg-[var(--surface)]">
             <p>F-AI · Struct</p>
             <h1>End User License Agreement, Privacy Policy &amp; Terms of Service</h1>
             <p>

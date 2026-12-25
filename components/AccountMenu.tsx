@@ -122,8 +122,8 @@ export default function AccountMenu({
             transition={{ duration: 0.16, ease: "easeOut" }}
             className={
               isMobile
-                ? "relative mt-2 w-full origin-top overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[rgba(16,12,20,0.94)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
-                : "absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-[min(360px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[rgba(16,12,20,0.94)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+                ? "relative mt-2 w-full origin-top overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-3)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
+                : "absolute right-0 top-[calc(100%+0.5rem)] z-[9999] w-[min(360px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-3)] text-left shadow-[var(--shadow-deep)] backdrop-blur-xl"
             }
           >
             {/* Identity header — warm gradient panel, after the reference card. */}
@@ -141,11 +141,11 @@ export default function AccountMenu({
                   {initial}
                 </span>
               )}
-              <div className="min-w-0 flex-1">
-                <p className="m-0 truncate text-[0.9rem] font-semibold leading-tight text-[#fff7ed]">
+              <div className="min-w-0 flex-1" data-no-translate>
+                <p className="m-0 truncate text-[0.9rem] font-semibold leading-tight text-[var(--ink)]">
                   {user.name}
                 </p>
-                <span className="mt-0.5 block truncate text-[0.72rem] leading-tight text-white/70">
+                <span className="mt-0.5 block truncate text-[0.72rem] leading-tight text-[var(--muted)]">
                   {user.email || user.provider}
                 </span>
               </div>

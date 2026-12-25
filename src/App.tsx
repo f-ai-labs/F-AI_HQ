@@ -9,6 +9,7 @@ import { lazy, Suspense, useEffect } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import AuthModal from "../components/AuthModal";
+import { observeSiteTranslation } from "./locales/translate";
 
 const PrivacyPolicy = lazy(() => import("../components/Privacypolicyandterms"));
 const Downloads = lazy(() => import("../components/Downloads"));
@@ -17,6 +18,7 @@ const Contact = lazy(() => import("../components/Contact"));
 const Documentation = lazy(() => import("../components/Documentation"));
 const Home = lazy(() => import("../components/Home"));
 const StructProduct = lazy(() => import("../components/StructProduct"));
+const StructMobile = lazy(() => import("../components/StructMobile"));
 const Benchmarks = lazy(() => import("../components/Benchmarks"));
 const AccountPage = lazy(() => import("../components/AccountPage"));
 
@@ -31,11 +33,14 @@ function ScrollToTop() {
 }
 
 function PageContent() {
+  useEffect(() => observeSiteTranslation(), []);
+
   return (
     
-    <div className="relative min-h-screen overflow-clip">
+    <div className="relative min-h-screen overflow-clip font-mono [&_*]:!font-mono">
       <div
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#09090b]"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--bg)]"
+        style={{ backgroundColor: "var(--bg)" }}
         aria-hidden="true"
       />
 
@@ -57,6 +62,11 @@ function PageContent() {
             <Route
               path="/products/struct"
               element={<StructProduct />}
+            />
+
+            <Route
+              path="/products/struct-mobile"
+              element={<StructMobile />}
             />
 
             <Route
@@ -121,7 +131,7 @@ function PageContent() {
                     Error 404
                   </p>
                   <h1 className="mt-4 max-w-4xl text-balance text-[clamp(3.2rem,7.2vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.038em] text-ink">
-                    Lost in the f-ai.
+                    Not here bud
                   </h1>
                   <p className="mt-6 max-w-[38rem] text-pretty text-[clamp(1.02rem,1.5vw,1.16rem)] leading-[1.72] text-muted">
                     This page doesn&apos;t exist. It may have moved, or the link
@@ -129,7 +139,7 @@ function PageContent() {
                   </p>
                   <Link
                     to="/"
-                    className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10"
+                    className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-surface-2"
                   >
                     Back home
                   </Link>

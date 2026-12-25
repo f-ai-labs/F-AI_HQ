@@ -4,6 +4,7 @@ import {
   IoLogoApple,
   IoLogoTux,
   IoLogoWindows,
+  IoLogoAndroid,
   IoDownloadOutline,
   IoOpenOutline,
   IoInformationCircleOutline,
@@ -26,6 +27,8 @@ const RELEASE_URL =
   "https://api.github.com/repos/f-ai-labs/Struct/releases/latest";
 const RELEASES_PAGE = "https://github.com/f-ai-labs/Struct/releases";
 const REPO_PAGE = "https://github.com/f-ai-labs/Struct";
+const MOBILE_REPO_PAGE = "https://github.com/f-ai-labs/StructMobile";
+const MOBILE_APK = "StructMobile-release.apk";
 
 type OsKey = "windows" | "linux" | "macos" | "other";
 
@@ -91,9 +94,9 @@ function PlatformIcon({ os }: { os: OsKey }) {
 }
 
 const primaryButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-white/10";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] bg-ink px-4 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-16px_rgba(27,26,23,0.65)] transition hover:-translate-y-px hover:bg-surface-2";
 const quietButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-white/10";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-ink hover:bg-surface-2";
 const monoLabel =
   "font-mono text-[0.64rem] uppercase tracking-[0.15em] text-faint";
 const textLink =
@@ -204,7 +207,7 @@ export default function Downloads() {
           : exe ?? msi ?? dmg ?? deb ?? appImage ?? rpm;
 
   return (
-    <main className="downloads-page pb-16 sm:pb-20 lg:pb-28">
+    <main className="downloads-page !bg-transparent pb-16 sm:pb-20 lg:pb-28">
       <div className="mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12">
         <header className="flex flex-col items-start justify-between gap-4 pb-10 pt-20 sm:pb-14 sm:pt-24 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -238,7 +241,7 @@ export default function Downloads() {
         </header>
 
         <section
-          className="mt-8 flex flex-col items-start justify-between gap-5 border border-line bg-[#111015]/80 p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8"
+          className="mt-8 flex flex-col items-start justify-between gap-5 border border-line bg-[var(--surface)] p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8"
           aria-label="Recommended download"
         >
           {loading ? (
@@ -359,7 +362,7 @@ export default function Downloads() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <section
-              className="overflow-hidden border border-line bg-[#111015]/80"
+              className="overflow-hidden border border-line bg-[var(--surface)]"
               aria-labelledby="windows-builds"
             >
               <div className="flex items-center gap-3 border-b border-line px-4 py-4">
@@ -401,7 +404,7 @@ export default function Downloads() {
             </section>
 
             <section
-              className="overflow-hidden border border-line bg-[#111015]/80"
+              className="overflow-hidden border border-line bg-[var(--surface)]"
               aria-labelledby="unix-builds"
             >
               <div className="flex items-center gap-3 border-b border-line px-4 py-4">
@@ -473,6 +476,43 @@ export default function Downloads() {
                 )}
               </div>
             </section>
+          </div>
+        </section>
+
+        <section className="mt-10 sm:mt-14" aria-labelledby="mobile-builds">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 id="mobile-builds" className="text-[1.65rem] font-bold tracking-[-0.02em] text-ink">
+              Struct Mobile
+            </h2>
+            <span className={monoLabel}>Android 1.1.0</span>
+          </div>
+          <div className="grid gap-px border border-line bg-line md:grid-cols-[1fr_auto]">
+            <div className="flex items-center gap-4 bg-[var(--surface)] p-5 sm:p-6">
+              <IoLogoAndroid className="h-6 w-6 shrink-0 text-ink-2" aria-hidden="true" />
+              <div>
+                <h3 className="text-sm font-semibold text-ink">Android APK</h3>
+                <p className="mt-1 text-[0.78rem] leading-5 text-faint">
+                  Struct Mobile 1.1.0 · direct APK download
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-stretch gap-px bg-line">
+              <a
+                href={`${import.meta.env.BASE_URL}${MOBILE_APK}`}
+                download
+                className="inline-flex min-h-14 items-center gap-2 bg-[var(--surface)] px-5 text-sm font-medium text-ink hover:text-accent"
+              >
+                Download APK <IoDownloadOutline aria-hidden="true" />
+              </a>
+              <a
+                href={MOBILE_REPO_PAGE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center gap-2 bg-[var(--surface)] px-5 text-sm font-medium text-ink hover:text-accent"
+              >
+                Mobile repository <IoOpenOutline aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
 

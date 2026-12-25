@@ -265,7 +265,7 @@ export default function Documentation() {
   }, []);
 
   return (
-    <div className="docs-page">
+    <div className="docs-page !bg-transparent">
       <div className="site-shell docs-layout">
         <aside className="docs-sidebar" aria-label="Documentation contents">
           {/* <p className="docs-sidebar-title">Struct handbook</p> */}
@@ -332,7 +332,7 @@ export default function Documentation() {
             </select>
           </div>
 
-          <header className="docs-header">
+          <header className="docs-header !bg-[var(--surface)]">
             <h1>Documentation</h1>
             <p>
               Everything from installing Struct to running a safe, repeatable

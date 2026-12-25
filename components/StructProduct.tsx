@@ -64,7 +64,7 @@ export default function StructProduct() {
 
       <section className="mx-auto w-full max-w-[86rem] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
         <div className="grid gap-px border border-line bg-line lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="bg-[#0d0b12] p-5 sm:p-7">
+          <div className="bg-[var(--surface)] p-5 sm:p-7">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">Cumulative tokens</p>
@@ -78,7 +78,7 @@ export default function StructProduct() {
               200k-token context, $3/1M input tokens. Token estimates are provider-independent.
             </p>
           </div>
-          <div className="grid bg-[#0d0b12]">
+          <div className="grid bg-[var(--surface)]">
             {[
               ["Final resend", "95k", "15.6k", "83.5% less"],
               ["Cumulative tokens", "2.80m", "590k", "78.9% less"],
@@ -196,8 +196,8 @@ function BenchmarkChart() {
         const gridY = top + (height - top - bottom) * (1 - fraction);
         return (
           <g key={fraction}>
-            <line x1={left} x2={width - right} y1={gridY} y2={gridY} stroke="rgba(247,243,234,.12)" />
-            <text x={left - 8} y={gridY + 4} textAnchor="end" fontSize="10" fill="#9a9a94">
+            <line x1={left} x2={width - right} y1={gridY} y2={gridY} stroke="var(--line)" />
+            <text x={left - 8} y={gridY + 4} textAnchor="end" fontSize="10" fill="var(--muted)">
               {fraction === 0 ? "0" : `${Math.round((max * fraction) / 1000)}k`}
             </text>
           </g>
@@ -205,8 +205,8 @@ function BenchmarkChart() {
       })}
       <polyline fill="none" stroke="#777777" strokeWidth="2" points={points(baseline)} />
       <polyline fill="none" stroke="#d7d7d2" strokeWidth="3" points={points(struct)} />
-      <text x={left} y={height - 5} fontSize="10" fill="#9a9a94">round 5</text>
-      <text x={width - right} y={height - 5} textAnchor="end" fontSize="10" fill="#9a9a94">round 60</text>
+      <text x={left} y={height - 5} fontSize="10" fill="var(--muted)">round 5</text>
+      <text x={width - right} y={height - 5} textAnchor="end" fontSize="10" fill="var(--muted)">round 60</text>
     </svg>
   );
 }

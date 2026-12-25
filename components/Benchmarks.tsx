@@ -91,8 +91,8 @@ function LineChart({
         const gridY = top + (height - top - bottom) * (1 - fraction);
         return (
           <g key={fraction}>
-            <line x1={left} x2={width - right} y1={gridY} y2={gridY} stroke="rgba(247,243,234,.13)" />
-            <text x={left - 8} y={gridY + 4} textAnchor="end" fontSize="10" fill="#92928d">
+            <line x1={left} x2={width - right} y1={gridY} y2={gridY} stroke="var(--line)" />
+            <text x={left - 8} y={gridY + 4} textAnchor="end" fontSize="10" fill="var(--muted)">
               {formatTokens(max * fraction)}
             </text>
           </g>
@@ -108,8 +108,8 @@ function LineChart({
           points={points(series[name])}
         />
       ))}
-      <text x={left} y={height - 7} fontSize="10" fill="#92928d">round 1</text>
-      <text x={width - right} y={height - 7} textAnchor="end" fontSize="10" fill="#92928d">round {length}</text>
+      <text x={left} y={height - 7} fontSize="10" fill="var(--muted)">round 1</text>
+      <text x={width - right} y={height - 7} textAnchor="end" fontSize="10" fill="var(--muted)">round {length}</text>
     </svg>
   );
 }
@@ -202,7 +202,7 @@ export default function Benchmarks() {
             ["Cumulative billed", "Every round's resent input added together. This represents modeled session-scale input volume, not one request."],
             ["Estimated cost", "Cumulative modeled tokens multiplied by the input price you set. This does not include provider-specific pricing or output cost."],
           ].map(([title, body]) => (
-            <div key={title} className="bg-[#0d0b12] p-5">
+            <div key={title} className="bg-[var(--surface)] p-5">
               <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">{title}</p>
               <p className="mt-3 text-sm leading-6 text-muted">{body}</p>
             </div>
@@ -210,7 +210,7 @@ export default function Benchmarks() {
         </section>
 
         <div className="grid gap-px bg-line lg:grid-cols-[18rem_1fr]">
-          <aside className="bg-[#0d0b12] p-5">
+          <aside className="bg-[var(--surface)] p-5">
             <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">Scenario</p>
             <p className="mt-2 text-xs leading-5 text-muted">
               Presets and sliders change the modeled session. Runs are synthetic and deterministic.
@@ -239,7 +239,7 @@ export default function Benchmarks() {
           </aside>
 
           <div className="grid gap-px bg-line">
-            <section className="grid grid-cols-1 bg-[#0d0b12] min-[480px]:grid-cols-2 lg:grid-cols-4">
+            <section className="grid grid-cols-1 bg-[var(--surface)] min-[480px]:grid-cols-2 lg:grid-cols-4">
               {[
                 ["Modeled Struct final", formatTokens(result.structFinal), "tokens resent"],
                 ["Modeled baseline final", formatTokens(result.rawFinal), "tokens resent"],
@@ -254,7 +254,7 @@ export default function Benchmarks() {
               ))}
             </section>
 
-            <section className="min-w-0 overflow-hidden bg-[#0d0b12] p-4 sm:p-7">
+            <section className="min-w-0 overflow-hidden bg-[var(--surface)] p-4 sm:p-7">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">Per round</p>
@@ -265,7 +265,7 @@ export default function Benchmarks() {
               <Legend />
             </section>
 
-            <section className="min-w-0 overflow-hidden bg-[#0d0b12] p-4 sm:p-7">
+            <section className="min-w-0 overflow-hidden bg-[var(--surface)] p-4 sm:p-7">
               <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-faint">Session total</p>
               <h2 className="mt-2 text-xl font-semibold text-ink">Cumulative tokens billed</h2>
               <LineChart series={result.cumulative} cumulative />
@@ -277,7 +277,7 @@ export default function Benchmarks() {
                 const value = result.cumulative[name].at(-1) ?? 0;
                 const max = Math.max(...(Object.keys(result.cumulative) as Strategy[]).map((key) => result.cumulative[key].at(-1) ?? 0), 1);
                 return (
-                  <div key={name} className="bg-[#0d0b12] p-5">
+                  <div key={name} className="bg-[var(--surface)] p-5">
                     <div className="flex justify-between gap-4 text-sm">
                       <span className="text-muted">{name}</span>
                       <span className="font-mono text-ink">{formatTokens(value)}</span>

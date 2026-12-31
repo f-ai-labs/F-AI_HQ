@@ -12,9 +12,9 @@ export default function Legal() {
               Forge in earlier documents or materials refer to F-AI.
             </p>
             <p>
-              Effective date: September 19, 2026
+              Effective date: December 26, 2026
               <br />
-              Last updated: December 4, 2026
+              Last updated: December 26, 2026
             </p>
           </header>
 
@@ -370,9 +370,12 @@ export default function Legal() {
               <h3>2.11 Children and sensitive information</h3>
               <p>
                 Struct is a developer tool and is not directed to children under the
-                age of 16 (or higher age as required by applicable law). We do not
-                knowingly collect personal information from children. If you believe
-                we have collected such information, contact us so we can delete it.
+                age of 13 (or a higher minimum age required by applicable law). Users
+                under 18 should use account or hosted features only with permission
+                and, where required, supervision or consent from a parent or legal
+                guardian. We do not knowingly collect personal information from
+                children. If you believe we have collected such information, contact
+                us so we can delete it.
               </p>
               <p>
                 Do not use Struct or its backend to process protected health
@@ -438,6 +441,13 @@ export default function Legal() {
               If you use Struct for an organization, you represent and warrant that you
               are authorized to accept these Terms on behalf of that organization, and
               &quot;you&quot; includes that organization.
+            </p>
+
+            <p>
+              You must be legally able to enter this agreement and comply with these
+              Terms and applicable law. Users under 18 should use hosted features only
+              with permission and, where required, supervision or consent from a
+              parent or legal guardian.
             </p>
 
             <div>
@@ -572,6 +582,11 @@ export default function Legal() {
                 F-AI does not endorse, guarantee, or assume responsibility for any
                 third-party service, model, package, repository, tool, recommendation,
                 routing decision, or result accessed through Struct.
+              </p>
+              <p>
+                Third-party names and logos identify integrations or compatibility
+                where applicable. They remain the property of their respective owners
+                and do not imply sponsorship or endorsement unless explicitly stated.
               </p>
             </div>
 

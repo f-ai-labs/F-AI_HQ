@@ -48,14 +48,14 @@ export default function StructProduct() {
       </section>
 
       <section className="mx-auto w-full max-w-[96rem] px-3 sm:px-5 lg:px-8">
-        <div className="overflow-hidden border border-line bg-black">
+        <div className="overflow-hidden">
           <video
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
-            className="block aspect-video w-full object-contain"
+            className="block aspect-video w-full object-contain "
           >
             <source src={structVideo} type="video/mp4" />
           </video>

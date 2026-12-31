@@ -446,7 +446,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </div>
 
         <header
-          className={`staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between border-b p-[2em] pointer-events-none z-20 ${theme === 'light' ? 'bg-white/95 border-black/10' : 'bg-black/95 border-white/10'}`}
+          className={`staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between  p-[2em] pointer-events-none z-20 ${theme === 'light' ? 'bg-white/95 border-black/10' : 'bg-black/95 border-white/10'}`}
           aria-label="Main navigation header"
         >
           <Link
